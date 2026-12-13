@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Share2, Download, Copy, Check, MessageSquare, X, Sparkles } from 'lucide-react';
+import { Download, Copy, Check, MessageSquare, X, Sparkles } from 'lucide-react';
 import { BiodataForm } from '@/app/types/biodata';
 
 type Props = {

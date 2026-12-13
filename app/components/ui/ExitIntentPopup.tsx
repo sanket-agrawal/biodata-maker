@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from 'react';
 import { X, Gift, Clock, Sparkles } from 'lucide-react';
@@ -11,14 +11,13 @@ export default function ExitIntentPopup() {
   const [isCounting, setIsCounting] = useState(false);
 
   useEffect(() => {
-    // Don't show if already shown this session
-    if (typeof window !== 'undefined' && sessionStorage.getItem('exit_popup_shown')) {
-      setHasShown(true);
-      return;
-    }
+    const alreadyShown = () =>
+      hasShown || (typeof window !== 'undefined' && Boolean(sessionStorage.getItem('exit_popup_shown')));
+
+    if (alreadyShown()) return;
 
     const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0 && !hasShown) {
+      if (e.clientY <= 0 && !alreadyShown()) {
         setIsVisible(true);
         setHasShown(true);
         setIsCounting(true);
@@ -26,12 +25,11 @@ export default function ExitIntentPopup() {
       }
     };
 
-    // Also trigger on mobile after 60 seconds of inactivity
     let mobileTimer: NodeJS.Timeout;
     const resetMobileTimer = () => {
       clearTimeout(mobileTimer);
       mobileTimer = setTimeout(() => {
-        if (!hasShown) {
+        if (!alreadyShown()) {
           setIsVisible(true);
           setHasShown(true);
           setIsCounting(true);
@@ -131,7 +129,7 @@ export default function ExitIntentPopup() {
           onClick={() => setIsVisible(false)}
           className="block w-full text-center mt-3 text-xs text-gray-400 hover:text-gray-600 underline"
         >
-          No thanks, I'll stick with free
+          No thanks, I&apos;ll stick with free
         </button>
       </div>
     </div>

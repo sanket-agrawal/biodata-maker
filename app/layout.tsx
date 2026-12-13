@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "./components/layout/Header";
@@ -6,23 +6,23 @@ import Footer from "./components/layout/Footer";
 import { LanguageProvider } from "./context/LanguageContext";
 import Script from "next/script";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Free Marriage Biodata Maker | Create Bio Data for Marriage Online",
-  description: "Create bio data for marriage online for free. Use Biodata Maker to make biodata for marriage and download in PDF, Word or Image format in minutes. No registration needed.",
-  keywords: "marriage biodata maker, biodata for marriage, create biodata online, free biodata maker, marriage biodata format, biodata templates, marriage biodata pdf, biodata maker free download, shaadi biodata, biodata format for marriage",
+  title: "Marriage Biodata Maker | Create Bio Data for Marriage Online",
+  description: "Create bio data for marriage online in minutes. Choose from royal, traditional, and modern marriage biodata templates and download in print-ready PDF, PNG, or JPG format. No registration needed.",
+  keywords: "marriage biodata maker, biodata for marriage, create biodata online, free biodata maker, marriage biodata format, biodata templates, marriage biodata pdf, shaadi biodata, biodata format for marriage",
   openGraph: {
-    title: "Free Marriage Biodata Maker | Create Bio Data for Marriage Online",
-    description: "Create bio data for marriage online for free. Download in PDF, Word or Image format in minutes.",
+    title: "Marriage Biodata Maker | Create Bio Data for Marriage Online",
+    description: "Create stunning marriage biodata online in minutes. Download in print-ready PDF, PNG, or JPG format.",
     type: "website",
     locale: "en_IN",
     siteName: "Biodata Maker"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Marriage Biodata Maker | Create Bio Data for Marriage Online",
-    description: "Create stunning marriage biodata in minutes. Free templates, instant PDF download.",
+    title: "Marriage Biodata Maker | Create Bio Data for Marriage Online",
+    description: "Create stunning marriage biodata in minutes. Free & royal templates, instant PDF download.",
   },
   alternates: {
     canonical: "https://biodatamaker.com",
@@ -37,7 +37,7 @@ const jsonLd = {
       "@type": "WebApplication",
       "name": "Biodata Maker",
       "url": "https://biodatamaker.com",
-      "description": "Create beautiful marriage biodata online for free. Download in PDF, PNG, or JPG format instantly.",
+      "description": "Create beautiful marriage biodata online. Download in print-ready PDF, PNG, or JPG format instantly.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Web",
       "offers": {
@@ -45,7 +45,7 @@ const jsonLd = {
         "lowPrice": "0",
         "highPrice": "99",
         "priceCurrency": "INR",
-        "offerCount": "15"
+        "offerCount": "16"
       },
       "aggregateRating": {
         "@type": "AggregateRating",
@@ -100,8 +100,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          crossOrigin="anonymous"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
         {/* JSON-LD Structured Data */}
         <script
           type="application/ld+json"

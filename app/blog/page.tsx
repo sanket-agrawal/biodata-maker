@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { blogPosts } from '@/app/data/blogs';
-import { BookOpen, Calendar, Clock, ArrowRight, Sparkles } from 'lucide-react';
+import { Calendar, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

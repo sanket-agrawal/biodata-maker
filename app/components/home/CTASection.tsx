@@ -11,14 +11,14 @@ export default function CTASection({ onStart }: Props) {
         </h3>
 
         <p className="text-lg md:text-xl mb-8 opacity-90">
-          Join thousands who've created beautiful marriage biodata with us
+          Join thousands who&apos;ve created beautiful marriage biodata with us
         </p>
 
         <button
           onClick={onStart}
           className="px-8 py-4 bg-white text-pink-600 rounded-lg text-lg font-bold hover:shadow-2xl transition-all transform hover:scale-105"
         >
-          Get Started Now - It's Free
+          Get Started Now - It&apos;s Free
         </button>
 
         <p className="text-sm mt-4 opacity-75">

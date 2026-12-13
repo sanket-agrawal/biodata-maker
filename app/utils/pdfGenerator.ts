@@ -1,150 +1,197 @@
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
+const A4_WIDTH_PX = 794;
+const A4_HEIGHT_PX = 1123;
+
+async function prepareClonedElement(elementId: string): Promise<{
+  tempContainer: HTMLDivElement;
+  clone: HTMLElement;
+  captureHeight: number;
+}> {
+  const element = document.getElementById(elementId);
+  if (!element) {
+    throw new Error('Template element not found');
+  }
+
+  // Ensure all Google Fonts (Playfair, Cinzel, Devanagari, etc.) are loaded before rasterizing
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    await document.fonts.ready;
+  }
+
+  const tempContainer = document.createElement('div');
+  tempContainer.style.position = 'fixed';
+  tempContainer.style.left = '-9999px';
+  tempContainer.style.top = '0';
+  tempContainer.style.width = `${A4_WIDTH_PX}px`;
+  tempContainer.style.zIndex = '-1';
+  document.body.appendChild(tempContainer);
+
+  const clone = element.cloneNode(true) as HTMLElement;
+  clone.style.transform = 'none';
+  clone.style.margin = '0';
+  clone.style.boxShadow = 'none';
+  clone.style.width = `${A4_WIDTH_PX}px`;
+  tempContainer.appendChild(clone);
+
+  // Wait for all images inside the cloned node
+  const images = clone.getElementsByTagName('img');
+  await Promise.all(
+    Array.from(images).map((img) => {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise<void>((resolve) => {
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+      });
+    })
+  );
+
+  // Brief tick for layout stabilization
+  await new Promise((resolve) => setTimeout(resolve, 60));
+
+  const captureHeight = Math.max(A4_HEIGHT_PX, clone.scrollHeight);
+
+  return { tempContainer, clone, captureHeight };
+}
+
 export async function generatePDF(elementId: string, filename: string = 'biodata.pdf') {
+  let tempContainer: HTMLDivElement | null = null;
   try {
-    const element = document.getElementById(elementId);
-    
-    if (!element) {
-      throw new Error('Template element not found');
-    }
+    const prepared = await prepareClonedElement(elementId);
+    tempContainer = prepared.tempContainer;
+    const { clone, captureHeight } = prepared;
 
-    console.log('Generating PDF...');
+    const bgColor = window.getComputedStyle(clone).backgroundColor || '#ffffff';
 
-    // Create a temporary container for rendering
-    const tempContainer = document.createElement('div');
-    tempContainer.style.position = 'fixed';
-    tempContainer.style.left = '-9999px';
-    tempContainer.style.top = '0';
-    document.body.appendChild(tempContainer);
-
-    // Clone the element
-    const clone = element.cloneNode(true) as HTMLElement;
-    tempContainer.appendChild(clone);
-
-    // Wait for images to load
-    const images = clone.getElementsByTagName('img');
-    await Promise.all(
-      Array.from(images).map(img => {
-        if (img.complete) return Promise.resolve();
-        return new Promise(resolve => {
-          img.onload = resolve;
-          img.onerror = resolve;
-        });
-      })
-    );
-
-    // Convert to canvas
     const canvas = await html2canvas(clone, {
-      scale: 2,
+      scale: 3,
       useCORS: true,
-      allowTaint: true,
+      allowTaint: false,
       logging: false,
-      backgroundColor: '#ffffff',
-      width: 794,
-      height: 1123,
-      windowWidth: 794,
-      windowHeight: 1123,
+      backgroundColor: bgColor,
+      width: A4_WIDTH_PX,
+      height: captureHeight,
+      windowWidth: A4_WIDTH_PX,
+      windowHeight: captureHeight,
     });
 
-    // Clean up
-    document.body.removeChild(tempContainer);
-
-    // Create PDF
     const pdf = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
       format: 'a4',
+      compress: true,
     });
 
-    // A4 dimensions in mm
     const pdfWidth = 210;
     const pdfHeight = 297;
 
-    // Convert canvas to image
-    const imgData = canvas.toDataURL('image/jpeg', 1.0);
+    // Slice cleanly into 1 or more A4 pages if content grows beyond 1123px
+    const pageCanvasHeight = Math.round((A4_HEIGHT_PX / A4_WIDTH_PX) * canvas.width);
+    const totalPages = Math.max(1, Math.ceil(canvas.height / pageCanvasHeight));
 
-    // Add image to PDF (full page)
-    pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+    for (let page = 0; page < totalPages; page++) {
+      if (page > 0) {
+        pdf.addPage();
+      }
 
-    // Download
+      const sourceY = page * pageCanvasHeight;
+      const sliceHeight = Math.min(pageCanvasHeight, canvas.height - sourceY);
+
+      const pageCanvas = document.createElement('canvas');
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = pageCanvasHeight;
+
+      const ctx = pageCanvas.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+        ctx.drawImage(
+          canvas,
+          0,
+          sourceY,
+          canvas.width,
+          sliceHeight,
+          0,
+          0,
+          canvas.width,
+          sliceHeight
+        );
+      }
+
+      // PNG preserves crisp serif typography and thin gold filigree borders without JPEG artifacts
+      const imgData = pageCanvas.toDataURL('image/png');
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
+    }
+
     pdf.save(filename);
-
-    console.log('PDF generated successfully!');
     return true;
   } catch (error) {
     console.error('Error generating PDF:', error);
     throw error;
+  } finally {
+    if (tempContainer && tempContainer.parentNode) {
+      tempContainer.parentNode.removeChild(tempContainer);
+    }
   }
 }
 
 export async function generateImage(
-  elementId: string, 
+  elementId: string,
   format: 'png' | 'jpg' = 'png',
   filename?: string
 ) {
+  let tempContainer: HTMLDivElement | null = null;
   try {
-    const element = document.getElementById(elementId);
-    
-    if (!element) {
-      throw new Error('Template element not found');
-    }
+    const prepared = await prepareClonedElement(elementId);
+    tempContainer = prepared.tempContainer;
+    const { clone, captureHeight } = prepared;
 
-    // Create temporary container
-    const tempContainer = document.createElement('div');
-    tempContainer.style.position = 'fixed';
-    tempContainer.style.left = '-9999px';
-    tempContainer.style.top = '0';
-    document.body.appendChild(tempContainer);
+    const bgColor = window.getComputedStyle(clone).backgroundColor || '#ffffff';
 
-    const clone = element.cloneNode(true) as HTMLElement;
-    tempContainer.appendChild(clone);
-
-    // Wait for images
-    const images = clone.getElementsByTagName('img');
-    await Promise.all(
-      Array.from(images).map(img => {
-        if (img.complete) return Promise.resolve();
-        return new Promise(resolve => {
-          img.onload = resolve;
-          img.onerror = resolve;
-        });
-      })
-    );
-
-    // Convert to canvas
     const canvas = await html2canvas(clone, {
-      scale: 3, // Higher quality for images
+      scale: 3,
       useCORS: true,
-      allowTaint: true,
+      allowTaint: false,
       logging: false,
-      backgroundColor: format === 'jpg' ? '#ffffff' : null,
-      width: 794,
-      height: 1123,
+      backgroundColor: bgColor,
+      width: A4_WIDTH_PX,
+      height: captureHeight,
+      windowWidth: A4_WIDTH_PX,
+      windowHeight: captureHeight,
     });
 
-    // Clean up
-    document.body.removeChild(tempContainer);
+    const mimeType = format === 'jpg' ? 'image/jpeg' : 'image/png';
+    const quality = format === 'jpg' ? 0.96 : 1.0;
 
-    // Download
-    canvas.toBlob((blob) => {
-      if (!blob) {
-        throw new Error('Failed to generate image');
-      }
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename || `biodata.${format}`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    }, `image/${format}`, 0.95);
+    await new Promise<void>((resolve, reject) => {
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            reject(new Error('Failed to generate image blob'));
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = filename || `biodata.${format}`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          resolve();
+        },
+        mimeType,
+        quality
+      );
+    });
 
     return true;
   } catch (error) {
     console.error('Error generating image:', error);
     throw error;
+  } finally {
+    if (tempContainer && tempContainer.parentNode) {
+      tempContainer.parentNode.removeChild(tempContainer);
+    }
   }
 }

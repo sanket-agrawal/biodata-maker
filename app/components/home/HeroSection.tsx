@@ -1,10 +1,10 @@
-﻿"use client";
+"use client";
 
 import Link from 'next/link';
 import GenericTemplate from '../templates/GenericTemplate';
-import { defaultBiodataForm } from '@/app/types/biodata';
+import { sampleCandidates } from '@/app/data/sampleCandidates';
 import { templates } from '@/app/data/templates';
-import { Sparkles, ArrowRight, ShieldCheck, Star, Users } from 'lucide-react';
+import { Sparkles, Star, Users } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 interface Props {
@@ -12,83 +12,39 @@ interface Props {
 }
 
 export default function HeroSection({ onStart }: Props) {
-  // Dynamic counter — realistic variation
-  const [biodataCount, setBiodataCount] = useState(14);
-  
+  const [biodataCount, setBiodataCount] = useState(18);
+
   useEffect(() => {
-    // Generate a realistic count based on time of day
-    const hour = new Date().getHours();
-    let base = 8;
-    if (hour >= 9 && hour <= 12) base = 18;
-    else if (hour >= 13 && hour <= 17) base = 24;
-    else if (hour >= 18 && hour <= 22) base = 32;
-    else if (hour >= 6 && hour <= 8) base = 12;
-    else base = 6;
-    
-    const variation = Math.floor(Math.random() * 8);
-    setBiodataCount(base + variation);
-    
-    // Increment occasionally
+    const updateCount = () => {
+      const hour = new Date().getHours();
+      let base = 8;
+      if (hour >= 9 && hour <= 12) base = 18;
+      else if (hour >= 13 && hour <= 17) base = 24;
+      else if (hour >= 18 && hour <= 22) base = 32;
+      else if (hour >= 6 && hour <= 8) base = 12;
+      else base = 6;
+      const variation = Math.floor(Math.random() * 8);
+      setBiodataCount(base + variation);
+    };
+
+    const initTimer = setTimeout(updateCount, 0);
     const interval = setInterval(() => {
-      setBiodataCount(prev => prev + 1);
-    }, Math.random() * 120000 + 60000); // Random 1-3 minutes
-    
-    return () => clearInterval(interval);
+      setBiodataCount((prev) => prev + 1);
+    }, Math.random() * 120000 + 60000);
+
+    return () => {
+      clearTimeout(initTimer);
+      clearInterval(interval);
+    };
   }, []);
 
-  // Candidate dummy data for hero preview cards
-  const candidate1 = {
-    ...defaultBiodataForm,
-    biodataTitle: 'BIODATA',
-    godName: '|| Shree Ganeshay Namah ||',
-    name: 'Mahima Jain Aggarwal',
-    dateOfBirth: '05 Nov 1995',
-    placeOfBirth: 'New Delhi',
-    height: "5' 5\"",
-    religious: 'Hindu',
-    caste: 'Jain / Aggarwal',
-    rashi: 'Tula',
-    education: 'Delhi Univ (B.COM Hons)',
-    occupation: 'Senior Consultant, KPMG',
-    fatherName: 'Sh. Deepak Gupta',
-    motherName: 'Smt. Madhu Gupta',
-    contactNumber: '+91 9876543210',
-    photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-  };
+  const candidate1 = sampleCandidates[1];
+  const candidate2 = sampleCandidates[0];
+  const candidate3 = sampleCandidates[2];
 
-  const candidate2 = {
-    ...defaultBiodataForm,
-    biodataTitle: 'BIODATA',
-    godName: '|| Shree Ganeshay Namah ||',
-    name: 'Rakesh Gupta',
-    dateOfBirth: '20 Nov 1994',
-    placeOfBirth: 'New Delhi',
-    rashi: 'Tula',
-    height: "5' 9\"",
-    education: 'B.Com (Hons), Delhi Univ',
-    occupation: 'Senior Consultant, BCG',
-    fatherName: 'Sh. Deepak Gupta',
-    motherName: 'Smt. Madhu Gupta',
-    contactNumber: '+91 9811223344',
-    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-  };
-
-  const candidate3 = {
-    ...defaultBiodataForm,
-    biodataTitle: 'BIODATA',
-    godName: '|| Shree Ganeshay Namah ||',
-    name: 'Saurabh Dutt',
-    dateOfBirth: '20 Nov 1995',
-    placeOfBirth: 'New Delhi',
-    height: "5' 10\"",
-    education: 'B.Tech (CS)',
-    occupation: 'Software Engineer',
-    photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-  };
-
-  const t1 = templates.find(t => t.id === 4) || templates[0];
-  const t2 = templates.find(t => t.id === 1) || templates[1];
-  const t3 = templates.find(t => t.id === 10) || templates[2];
+  const t1 = templates.find((t) => t.id === 16) || templates[0];
+  const t2 = templates.find((t) => t.id === 4) || templates[1];
+  const t3 = templates.find((t) => t.id === 5) || templates[2];
 
   return (
     <section className="relative bg-gradient-to-br from-[#FFF8F0] via-orange-50/40 to-white py-16 lg:py-20 border-b border-orange-100/60 overflow-hidden">
@@ -108,7 +64,7 @@ export default function HeroSection({ onStart }: Props) {
             </h1>
 
             <p className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-xl">
-              Create bio data for marriage online for free. Use Biodata Maker to make biodata for marriage and download in PDF, Word or Image format in minutes. No registration needed.
+              Create bio data for marriage online in minutes. Choose from royal, traditional, and modern templates and download in print-ready PDF, PNG, or JPG format. No registration needed.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">

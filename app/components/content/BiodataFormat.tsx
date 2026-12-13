@@ -13,14 +13,14 @@ export default function BiodataFormat() {
           <div className="border-l-4 border-yellow-400 pl-6 py-2 bg-white rounded-r-lg shadow-sm">
             <h3 className="text-xl font-bold text-gray-900 mb-3">What to Include in a Marriage Biodata</h3>
             <p className="text-gray-700">
-              A marriage biodata usually includes personal details, education, job information, family background, hobbies, other details, and contact details. Our templates already include all these sections, so you don't miss anything.
+              A marriage biodata usually includes personal details, education, job information, family background, hobbies, other details, and contact details. Our templates already include all these sections, so you don&apos;t miss anything.
             </p>
           </div>
 
           <div className="border-l-4 border-yellow-400 pl-6 py-2 bg-white rounded-r-lg shadow-sm">
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Marriage Biodata Word or PDF - Which to Choose?</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">PDF or HD Image (PNG/JPG) - Which to Choose?</h3>
             <p className="text-gray-700">
-              Word format is useful if you want to edit your biodata later. PDF format is better for sharing and printing. You can download your biodata in the format you prefer.
+              Print-ready PDF format is ideal for emailing, printing, and formal family introductions because formatting stays locked across every device. PNG and JPG images are great for quick previews on WhatsApp. Plus, your draft auto-saves in your browser so you can edit anytime!
             </p>
           </div>
 

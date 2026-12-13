@@ -87,7 +87,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "लोकप्रिय मराठी बायोडाटा टेम्प्लेट्स",
@@ -128,7 +128,7 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "मराठी विवाह बायोडाटामध्ये सामान्यतः वैयक्तिक माहिती, शिक्षण, नोकरी, कौटुंबिक पार्श्वभूमी, छंद आणि संपर्क माहिती समाविष्ट असते.",
         },
         {
-          title: "Word किंवा PDF - कोणते निवडावे?",
+          title: "PDF किंवा HD Image - कोणते निवडावे?",
           text: "Word फॉरमॅट संपादनासाठी उपयुक्त आहे. PDF फॉरमॅट शेअर करण्यासाठी आणि प्रिंट करण्यासाठी चांगले आहे.",
         },
         {
@@ -145,7 +145,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "वापरण्यास सोपे: तपशील भरा आणि बायोडाटा तयार",
         "25+ टेम्प्लेट्स: विविध समुदायांसाठी",
         "PDF डाउनलोड: PDF म्हणून बायोडाटा डाउनलोड करा",
-        "Word डाउनलोड: संपादनासाठी Word फॉरमॅट",
+        "HD इमेज डाउनलोड: WhatsApp साठी PNG व JPG फॉरमॅट",
         "फोटो अपलोड: बायोडाटामध्ये फोटो जोडा",
         "मराठी भाषा: संपूर्ण मराठी भाषेत उपलब्ध",
         "तत्काळ डाउनलोड: लगेच डाउनलोड करा",
@@ -182,7 +182,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         {
           question: "मराठी बायोडाटा ऑनलाइन कसा बनवावा?",
           answer:
-            "आमचा मराठी बायोडाटा मेकर वापरा, बायोडाटा फॉरमॅट निवडा, माहिती भरा, पूर्वावलोकन करा आणि PDF किंवा Word मध्ये डाउनलोड करा.",
+            "आमचा मराठी बायोडाटा मेकर वापरा, बायोडाटा फॉरमॅट निवडा, माहिती भरा, पूर्वावलोकन करा आणि PDF किंवा PNG/JPG मध्ये डाउनलोड करा.",
         },
       ],
     },
@@ -201,7 +201,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       title:
         "Marathi Biodata Maker | मराठी बायोडाटा | Create Marathi Marriage Biodata Online Free",
       description:
-        "Create Marathi marriage biodata online free. Use Marathi Biodata Maker to make biodata for marriage in Marathi and download in PDF, Word or Image format.",
+        "Create Marathi marriage biodata online free. Use Marathi Biodata Maker to make biodata for marriage in Marathi and download in PDF, PNG or JPG format.",
       keywords:
         "marathi biodata, marathi biodata maker, marathi marriage biodata, marathi biodata format, marathi biodata for marriage, लग्नासाठी मराठी बायोडाटा",
     },
@@ -222,7 +222,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "લોકપ્રિય ગુજરાતી બાયોડેટા ટેમ્પ્લેટ્સ",
@@ -261,8 +261,8 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "વ્યક્તિગત માહિતી, શિક્ષણ, નોકરી, પારિવારિક પૃષ્ઠભૂમિ, શોખ અને સંપર્ક માહિતી.",
         },
         {
-          title: "Word અથવા PDF - કયું પસંદ કરવું?",
-          text: "Word ફોર્મેટ સંપાદન માટે ઉપયોગી છે. PDF ફોર્મેટ શેર કરવા અને પ્રિન્ટ કરવા માટે સારું છે.",
+          title: "PDF અથવા HD Image - કયું પસંદ કરવું?",
+          text: "PDF ફોર્મેટ શેર કરવા અને પ્રિન્ટ કરવા માટે શ્રેષ્ઠ છે, જ્યારે PNG/JPG WhatsApp માટે ઉત્તમ છે.",
         },
         {
           title: "સરળ અને સ્વચ્છ બાયોડેટા લેઆઉટ",
@@ -277,7 +277,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "વાપરવામાં સરળ: માહિતી ભરો અને બાયોડેટા તૈયાર",
         "25+ ટેમ્પ્લેટ્સ: વિવિધ સમુદાયો માટે",
         "PDF ડાઉનલોડ: PDF તરીકે ડાઉનલોડ કરો",
-        "Word ડાઉનલોડ: સંપાદન માટે Word ફોર્મેટ",
+        "HD ઇમેજ ડાઉનલોડ: WhatsApp માટે PNG અને JPG",
         "ફોટો અપલોડ: બાયોડેટામાં ફોટો ઉમેરો",
         "ગુજરાતી ભાષા: સંપૂર્ણ ગુજરાતી ભાષામાં ઉપલબ્ધ",
         "તાત્કાલિક ડાઉનલોડ: તરત જ ડાઉનલોડ કરો",
@@ -311,7 +311,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         },
         {
           question: "ગુજરાતી બાયોડેટા ઓનલાઈન કેવી રીતે બનાવવો?",
-          answer: "અમારો ગુજરાતી બાયોડેટા મેકર વાપરો, ફોર્મેટ પસંદ કરો, માહિતી ભરો અને PDF અથવા Word માં ડાઉનલોડ કરો.",
+          answer: "અમારો ગુજરાતી બાયોડેટા મેકર વાપરો, ફોર્મેટ પસંદ કરો, માહિતી ભરો અને PDF અથવા PNG/JPG માં ડાઉનલોડ કરો.",
         },
       ],
     },
@@ -326,7 +326,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     },
     metadata: {
       title: "Gujarati Biodata Maker | ગુજરાતી બાયોડેટા | Create Gujarati Marriage Biodata Online Free",
-      description: "Create Gujarati marriage biodata online free. Download in PDF, Word or Image format.",
+      description: "Create Gujarati marriage biodata online free. Download in PDF, PNG or JPG format.",
       keywords: "gujarati biodata, gujarati biodata maker, gujarati marriage biodata, ગુજરાતી બાયોડેટા",
     },
   },
@@ -346,7 +346,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "Popular English Biodata Templates",
@@ -384,8 +384,8 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "Personal details, education, occupation, family background, hobbies, and contact information.",
         },
         {
-          title: "Word or PDF - Which to Choose?",
-          text: "Word format is useful for editing. PDF format is better for sharing and printing.",
+          title: "PDF or HD Image - Which to Choose?",
+          text: "PDF format is best for formal sharing and printing, while PNG & JPG images are great for quick WhatsApp previews.",
         },
         {
           title: "Simple and Clean Biodata Layout",
@@ -400,7 +400,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "Easy to Use: Fill in your details and your biodata is ready",
         "25+ Templates: For different communities and styles",
         "PDF Download: Download your biodata as PDF",
-        "Word Download: Get your biodata in Word format for editing",
+        "HD Image Download: Export crisp PNG & JPG for WhatsApp",
         "Photo Upload: Add your photo to the biodata",
         "English Language: Professional English biodata",
         "Instant Download: Download immediately",
@@ -434,7 +434,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         },
         {
           question: "How to create an English biodata online?",
-          answer: "Use our English Biodata Maker, choose a template, fill in your details, preview, and download in PDF or Word format.",
+          answer: "Use our English Biodata Maker, choose a template, fill in your details, preview, and download in PDF or PNG/JPG format.",
         },
       ],
     },
@@ -449,7 +449,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     },
     metadata: {
       title: "English Biodata Maker | Create English Marriage Biodata Online Free",
-      description: "Create professional English marriage biodata online free. Download in PDF, Word or Image format.",
+      description: "Create professional English marriage biodata online free. Download in PDF, PNG or JPG format.",
       keywords: "english biodata, english biodata maker, english marriage biodata, biodata in english",
     },
   },
@@ -460,7 +460,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     nativeLanguage: "বাংলা",
     heroTitle: "Bengali Biodata Maker | বিবাহের জন্য বাংলা বায়োডাটা",
     heroDescription:
-      "বাংলা বায়োডাটা মেকার ব্যবহার করে কয়েক মিনিটে বিবাহের জন্য বাংলা বায়োডাটা তৈরি করুন। বাংলা বায়োডাটা ফরম্যাট নির্বাচন করুন, আপনার তথ্য পূরণ করুন এবং PDF, Word বা Image তে ডাউনলোড করুন।",
+      "বাংলা বায়োডাটা মেকার ব্যবহার করে কয়েক মিনিটে বিবাহের জন্য বাংলা বায়োডাটা তৈরি করুন। বাংলা বায়োডাটা ফরম্যাট নির্বাচন করুন, আপনার তথ্য পূরণ করুন এবং PDF, PNG বা JPG তে ডাউনলোড করুন।",
     ctaText: "Create Bengali Biodata",
     viewTemplatesText: "View Templates",
     featureBar: {
@@ -469,7 +469,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "জনপ্রিয় বাংলা বায়োডাটা টেম্পলেট",
@@ -480,7 +480,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       title: "বাংলা বায়োডাটা মেকার কী করে?",
       paragraphs: [
         "বাংলা বায়োডাটা মেকার বিশেষভাবে বাংলা পরিবারের জন্য বিবাহের বায়োডাটা তৈরি করতে ডিজাইন করা হয়েছে।",
-        "ব্যবহারকারীরা সহজেই ব্যক্তিগত, শিক্ষাগত, পেশাগত এবং পারিবারিক তথ্য পূরণ করতে পারেন এবং PDF, Word বা Image ফরম্যাটে ডাউনলোড করতে পারেন।",
+        "ব্যবহারকারীরা সহজেই ব্যক্তিগত, শিক্ষাগত, পেশাগত এবং পারিবারিক তথ্য পূরণ করতে পারেন এবং PDF, PNG বা JPG ফরম্যাটে ডাউনলোড করতে পারেন।",
       ],
     },
     targetAudience: {
@@ -507,8 +507,8 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "ব্যক্তিগত তথ্য, শিক্ষা, চাকরি, পারিবারিক পটভূমি, শখ এবং যোগাযোগের তথ্য।",
         },
         {
-          title: "Word বা PDF - কোনটি বেছে নেবেন?",
-          text: "Word ফরম্যাট সম্পাদনার জন্য উপযোগী। PDF ফরম্যাট শেয়ার এবং প্রিন্ট করার জন্য ভালো।",
+          title: "PDF বা HD Image - কোনটি বেছে নেবেন?",
+          text: "PDF ফরম্যাট শেয়ার এবং প্রিন্ট করার জন্য সেরা, আর PNG/JPG WhatsApp-এর জন্য দারুণ।",
         },
         {
           title: "সহজ এবং পরিষ্কার বায়োডাটা লেআউট",
@@ -523,7 +523,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "ব্যবহার করতে সহজ: তথ্য পূরণ করুন এবং বায়োডাটা তৈরি",
         "25+ টেম্পলেট: বিভিন্ন সম্প্রদায়ের জন্য",
         "PDF ডাউনলোড: PDF হিসেবে ডাউনলোড করুন",
-        "Word ডাউনলোড: সম্পাদনার জন্য Word ফরম্যাট",
+        "HD ইমেজ ডাউনলোড: WhatsApp-এর জন্য PNG ও JPG",
         "ফটো আপলোড: বায়োডাটায় ফটো যোগ করুন",
         "বাংলা ভাষা: সম্পূর্ণ বাংলা ভাষায় উপলব্ধ",
         "তাৎক্ষণিক ডাউনলোড: সঙ্গে সঙ্গে ডাউনলোড করুন",
@@ -557,7 +557,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         },
         {
           question: "বাংলা বায়োডাটা অনলাইনে কীভাবে তৈরি করবেন?",
-          answer: "আমাদের বাংলা বায়োডাটা মেকার ব্যবহার করুন, ফরম্যাট নির্বাচন করুন, তথ্য পূরণ করুন এবং PDF বা Word এ ডাউনলোড করুন।",
+          answer: "আমাদের বাংলা বায়োডাটা মেকার ব্যবহার করুন, ফরম্যাট নির্বাচন করুন, তথ্য পূরণ করুন এবং PDF বা PNG/JPG এ ডাউনলোড করুন।",
         },
       ],
     },
@@ -572,7 +572,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     },
     metadata: {
       title: "Bengali Biodata Maker | বাংলা বায়োডাটা | Create Bengali Marriage Biodata Online Free",
-      description: "Create Bengali marriage biodata online free. Download in PDF, Word or Image format.",
+      description: "Create Bengali marriage biodata online free. Download in PDF, PNG or JPG format.",
       keywords: "bengali biodata, bengali biodata maker, bengali marriage biodata, বাংলা বায়োডাটা",
     },
   },
@@ -583,7 +583,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     nativeLanguage: "தமிழ்",
     heroTitle: "Tamil Biodata Maker | திருமணத்திற்கான தமிழ் பயோடேட்டா",
     heroDescription:
-      "தமிழ் பயோடேட்டா மேக்கர் பயன்படுத்தி சில நிமிடங்களில் திருமணத்திற்கான தமிழ் பயோடேட்டா உருவாக்குங்கள். தமிழ் பயோடேட்டா வடிவமைப்பை தேர்ந்தெடுங்கள், உங்கள் விவரங்களை நிரப்புங்கள் மற்றும் PDF, Word அல்லது Image இல் பதிவிறக்குங்கள்.",
+      "தமிழ் பயோடேட்டா மேக்கர் பயன்படுத்தி சில நிமிடங்களில் திருமணத்திற்கான தமிழ் பயோடேட்டா உருவாக்குங்கள். தமிழ் பயோடேட்டா வடிவமைப்பை தேர்ந்தெடுங்கள், உங்கள் விவரங்களை நிரப்புங்கள் மற்றும் PDF, PNG அல்லது JPG இல் பதிவிறக்குங்கள்.",
     ctaText: "Create Tamil Biodata",
     viewTemplatesText: "View Templates",
     featureBar: {
@@ -592,7 +592,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "பிரபலமான தமிழ் பயோடேட்டா டெம்ப்ளேட்கள்",
@@ -603,7 +603,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       title: "தமிழ் பயோடேட்டா மேக்கர் என்ன செய்கிறது?",
       paragraphs: [
         "தமிழ் பயோடேட்டா மேக்கர் குறிப்பாக தமிழ் குடும்பங்களுக்கு திருமணத்திற்கான பயோடேட்டா உருவாக்க வடிவமைக்கப்பட்டுள்ளது.",
-        "பயனர்கள் எளிதாக தனிப்பட்ட, கல்வி, தொழில்முறை மற்றும் குடும்ப விவரங்களை நிரப்பி PDF, Word அல்லது Image வடிவத்தில் பதிவிறக்கம் செய்யலாம்.",
+        "பயனர்கள் எளிதாக தனிப்பட்ட, கல்வி, தொழில்முறை மற்றும் குடும்ப விவரங்களை நிரப்பி PDF, PNG அல்லது JPG வடிவத்தில் பதிவிறக்கம் செய்யலாம்.",
       ],
     },
     targetAudience: {
@@ -630,8 +630,8 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "தனிப்பட்ட விவரங்கள், கல்வி, வேலை, குடும்ப பின்னணி, பொழுதுபோக்குகள் மற்றும் தொடர்பு விவரங்கள்.",
         },
         {
-          title: "Word அல்லது PDF - எதைத் தேர்வு செய்வது?",
-          text: "Word வடிவமைப்பு திருத்துவதற்கு பயனுள்ளது. PDF வடிவமைப்பு பகிர்வதற்கும் அச்சிடுவதற்கும் சிறந்தது.",
+          title: "PDF அல்லது HD Image - எதைத் தேர்வு செய்வது?",
+          text: "PDF வடிவமைப்பு பகிர்வதற்கும் அச்சிடுவதற்கும் சிறந்தது; PNG/JPG WhatsApp பகிர்விற்கு ஏற்றது.",
         },
         {
           title: "எளிமையான மற்றும் சுத்தமான பயோடேட்டா தளவமைப்பு",
@@ -646,7 +646,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "பயன்படுத்த எளிது: விவரங்களை நிரப்புங்கள், பயோடேட்டா தயார்",
         "25+ டெம்ப்ளேட்கள்: பல்வேறு சமூகங்களுக்கு",
         "PDF பதிவிறக்கம்: PDF ஆக பதிவிறக்குங்கள்",
-        "Word பதிவிறக்கம்: திருத்துவதற்கு Word வடிவமைப்பு",
+        "HD படப் பதிவிறக்கம்: WhatsApp-க்கு PNG & JPG",
         "புகைப்பட பதிவேற்றம்: பயோடேட்டாவில் புகைப்படம் சேர்க்கவும்",
         "தமிழ் மொழி: முழு தமிழ் மொழியில் கிடைக்கும்",
         "உடனடி பதிவிறக்கம்: உடனடியாக பதிவிறக்குங்கள்",
@@ -680,7 +680,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         },
         {
           question: "தமிழ் பயோடேட்டாவை ஆன்லைனில் எப்படி உருவாக்குவது?",
-          answer: "எங்கள் தமிழ் பயோடேட்டா மேக்கரைப் பயன்படுத்துங்கள், வடிவமைப்பைத் தேர்ந்தெடுங்கள், விவரங்களை நிரப்புங்கள் மற்றும் PDF அல்லது Word இல் பதிவிறக்குங்கள்.",
+          answer: "எங்கள் தமிழ் பயோடேட்டா மேக்கரைப் பயன்படுத்துங்கள், வடிவமைப்பைத் தேர்ந்தெடுங்கள், விவரங்களை நிரப்புங்கள் மற்றும் PDF அல்லது PNG/JPG இல் பதிவிறக்குங்கள்.",
         },
       ],
     },
@@ -695,7 +695,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     },
     metadata: {
       title: "Tamil Biodata Maker | தமிழ் பயோடேட்டா | Create Tamil Marriage Biodata Online Free",
-      description: "Create Tamil marriage biodata online free. Download in PDF, Word or Image format.",
+      description: "Create Tamil marriage biodata online free. Download in PDF, PNG or JPG format.",
       keywords: "tamil biodata, tamil biodata maker, tamil marriage biodata, தமிழ் பயோடேட்டா",
     },
   },
@@ -706,7 +706,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     nativeLanguage: "తెలుగు",
     heroTitle: "Telugu Biodata Maker | వివాహానికి తెలుగు బయోడేటా",
     heroDescription:
-      "తెలుగు బయోడేటా మేకర్ ఉపయోగించి కొన్ని నిమిషాల్లో వివాహానికి తెలుగు బయోడేటా తయారు చేయండి. తెలుగు బయోడేటా ఫార్మాట్ ఎంచుకోండి, మీ వివరాలు నింపండి మరియు PDF, Word లేదా Image లో డౌన్‌లోడ్ చేయండి.",
+      "తెలుగు బయోడేటా మేకర్ ఉపయోగించి కొన్ని నిమిషాల్లో వివాహానికి తెలుగు బయోడేటా తయారు చేయండి. తెలుగు బయోడేటా ఫార్మాట్ ఎంచుకోండి, మీ వివరాలు నింపండి మరియు PDF, PNG లేదా JPG లో డౌన్‌లోడ్ చేయండి.",
     ctaText: "Create Telugu Biodata",
     viewTemplatesText: "View Templates",
     featureBar: {
@@ -715,7 +715,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "ప్రముఖ తెలుగు బయోడేటా టెంప్లేట్‌లు",
@@ -726,7 +726,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       title: "తెలుగు బయోడేటా మేకర్ ఏమి చేస్తుంది?",
       paragraphs: [
         "తెలుగు బయోడేటా మేకర్ ప్రత్యేకంగా తెలుగు కుటుంబాలకు వివాహానికి బయోడేటా తయారు చేయడానికి రూపొందించబడింది.",
-        "వినియోగదారులు సులభంగా వ్యక్తిగత, విద్యా, వృత్తిపరమైన మరియు కుటుంబ వివరాలను నింపి PDF, Word లేదా Image ఫార్మాట్‌లో డౌన్‌లోడ్ చేయవచ్చు.",
+        "వినియోగదారులు సులభంగా వ్యక్తిగత, విద్యా, వృత్తిపరమైన మరియు కుటుంబ వివరాలను నింపి PDF, PNG లేదా JPG ఫార్మాట్‌లో డౌన్‌లోడ్ చేయవచ్చు.",
       ],
     },
     targetAudience: {
@@ -753,8 +753,8 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "వ్యక్తిగత వివరాలు, విద్య, ఉద్యోగం, కుటుంబ నేపథ్యం, అభిరుచులు మరియు సంప్రదింపు వివరాలు.",
         },
         {
-          title: "Word లేదా PDF - ఏది ఎంచుకోవాలి?",
-          text: "Word ఫార్మాట్ ఎడిటింగ్‌కు ఉపయోగకరం. PDF ఫార్మాట్ షేర్ చేయడానికి మరియు ప్రింట్ చేయడానికి మంచిది.",
+          title: "PDF లేదా HD Image - ఏది ఎంచుకోవాలి?",
+          text: "PDF ఫార్మాట్ షేర్ చేయడానికి మరియు ప్రింట్ చేయడానికి ఉత్తమం; PNG/JPG WhatsApp కోసం అనుకూలం.",
         },
         {
           title: "సరళమైన మరియు శుభ్రమైన బయోడేటా లేఅవుట్",
@@ -769,7 +769,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "ఉపయోగించడానికి సులభం: వివరాలు నింపండి, బయోడేటా సిద్ధం",
         "25+ టెంప్లేట్‌లు: వివిధ సమాజాలకు",
         "PDF డౌన్‌లోడ్: PDF గా డౌన్‌లోడ్ చేయండి",
-        "Word డౌన్‌లోడ్: ఎడిటింగ్ కోసం Word ఫార్మాట్",
+        "HD ఇమేజ్ డౌన్‌లోడ్: WhatsApp కోసం PNG & JPG",
         "ఫోటో అప్‌లోడ్: బయోడేటాలో ఫోటో జోడించండి",
         "తెలుగు భాష: పూర్తి తెలుగు భాషలో అందుబాటులో",
         "తక్షణ డౌన్‌లోడ్: వెంటనే డౌన్‌లోడ్ చేయండి",
@@ -803,7 +803,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         },
         {
           question: "తెలుగు బయోడేటాను ఆన్‌లైన్‌లో ఎలా తయారు చేయాలి?",
-          answer: "మా తెలుగు బయోడేటా మేకర్ ఉపయోగించండి, ఫార్మాట్ ఎంచుకోండి, వివరాలు నింపండి మరియు PDF లేదా Word లో డౌన్‌లోడ్ చేయండి.",
+          answer: "మా తెలుగు బయోడేటా మేకర్ ఉపయోగించండి, ఫార్మాట్ ఎంచుకోండి, వివరాలు నింపండి మరియు PDF లేదా PNG/JPG లో డౌన్‌లోడ్ చేయండి.",
         },
       ],
     },
@@ -818,7 +818,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     },
     metadata: {
       title: "Telugu Biodata Maker | తెలుగు బయోడేటా | Create Telugu Marriage Biodata Online Free",
-      description: "Create Telugu marriage biodata online free. Download in PDF, Word or Image format.",
+      description: "Create Telugu marriage biodata online free. Download in PDF, PNG or JPG format.",
       keywords: "telugu biodata, telugu biodata maker, telugu marriage biodata, తెలుగు బయోడేటా",
     },
   },
@@ -838,7 +838,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "Popular Muslim Biodata Templates",
@@ -876,8 +876,8 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "Personal details, education, occupation, family background, Maslak, Jamaat, religious practices, and contact information.",
         },
         {
-          title: "Word or PDF - Which to Choose?",
-          text: "Word format is useful for editing. PDF format is better for sharing and printing.",
+          title: "PDF or HD Image - Which to Choose?",
+          text: "PDF format is best for formal sharing and printing, while PNG & JPG images are great for quick WhatsApp previews.",
         },
         {
           title: "Respectful and Clean Biodata Layout",
@@ -892,7 +892,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "Easy to Use: Fill in your details and your biodata is ready",
         "Islamic Templates: Designed for Muslim families",
         "PDF Download: Download your biodata as PDF",
-        "Word Download: Get your biodata in Word format for editing",
+        "HD Image Download: Export crisp PNG & JPG for WhatsApp",
         "Photo Upload: Add your photo to the biodata",
         "Community Specific: Includes Maslak, Jamaat fields",
         "Instant Download: Download immediately",
@@ -926,7 +926,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         },
         {
           question: "How to create a Muslim biodata online?",
-          answer: "Use our Muslim Biodata Maker, choose an Islamic template, fill in your details, preview, and download in PDF or Word format.",
+          answer: "Use our Muslim Biodata Maker, choose an Islamic template, fill in your details, preview, and download in PDF or PNG/JPG format.",
         },
       ],
     },
@@ -941,7 +941,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     },
     metadata: {
       title: "Muslim Biodata Maker | Create Muslim Marriage Biodata Online Free",
-      description: "Create Muslim marriage biodata online free. Islamic templates with PDF, Word and Image download.",
+      description: "Create Muslim marriage biodata online free. Islamic templates with PDF, PNG and JPG download.",
       keywords: "muslim biodata, muslim biodata maker, muslim marriage biodata, islamic biodata, nikah biodata",
     },
   },
@@ -961,7 +961,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "Popular Hindu Biodata Templates",
@@ -999,8 +999,8 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "Personal details, Gotra, Rashi, Nakshatra, Manglik status, education, occupation, family background, and contact information.",
         },
         {
-          title: "Word or PDF - Which to Choose?",
-          text: "Word format is useful for editing. PDF format is better for sharing and printing.",
+          title: "PDF or HD Image - Which to Choose?",
+          text: "PDF format is best for formal sharing and printing, while PNG & JPG images are great for quick WhatsApp previews.",
         },
         {
           title: "Traditional and Clean Biodata Layout",
@@ -1015,7 +1015,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "Easy to Use: Fill in your details and your biodata is ready",
         "Traditional Templates: Designed for Hindu families",
         "PDF Download: Download your biodata as PDF",
-        "Word Download: Get your biodata in Word format for editing",
+        "HD Image Download: Export crisp PNG & JPG for WhatsApp",
         "Photo Upload: Add your photo to the biodata",
         "Kundli Details: Includes Gotra, Rashi, Nakshatra fields",
         "Instant Download: Download immediately",
@@ -1049,7 +1049,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         },
         {
           question: "How to create a Hindu biodata online?",
-          answer: "Use our Hindu Biodata Maker, choose a traditional template, fill in your details including Kundli information, preview, and download in PDF or Word format.",
+          answer: "Use our Hindu Biodata Maker, choose a traditional template, fill in your details including Kundli information, preview, and download in PDF or PNG/JPG format.",
         },
       ],
     },
@@ -1084,7 +1084,7 @@ export const languagePages: Record<string, LanguagePageData> = {
       templates: "More Templates",
       templatesSub: "More than 45+ Templates",
       download: "Download Options",
-      downloadSub: "PDF, Word & Image",
+      downloadSub: "PDF, PNG & JPG",
     },
     templateSection: {
       title: "Popular Buddhist Biodata Templates",
@@ -1122,8 +1122,8 @@ export const languagePages: Record<string, LanguagePageData> = {
           text: "Personal details, education, occupation, family background, and contact information.",
         },
         {
-          title: "Word or PDF - Which to Choose?",
-          text: "Word format is useful for editing. PDF format is better for sharing and printing.",
+          title: "PDF or HD Image - Which to Choose?",
+          text: "PDF format is best for formal sharing and printing, while PNG & JPG images are great for quick WhatsApp previews.",
         },
         {
           title: "Simple and Clean Biodata Layout",
@@ -1138,7 +1138,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         "Easy to Use: Fill in your details and your biodata is ready",
         "Clean Templates: Simple and respectful designs",
         "PDF Download: Download your biodata as PDF",
-        "Word Download: Get your biodata in Word format for editing",
+        "HD Image Download: Export crisp PNG & JPG for WhatsApp",
         "Photo Upload: Add your photo to the biodata",
         "Community Friendly: Designed for Buddhist families",
         "Instant Download: Download immediately",
@@ -1172,7 +1172,7 @@ export const languagePages: Record<string, LanguagePageData> = {
         },
         {
           question: "How to create a Buddhist biodata online?",
-          answer: "Use our Buddhist Biodata Maker, choose a template, fill in your details, preview, and download in PDF or Word format.",
+          answer: "Use our Buddhist Biodata Maker, choose a template, fill in your details, preview, and download in PDF or PNG/JPG format.",
         },
       ],
     },
@@ -1187,7 +1187,7 @@ export const languagePages: Record<string, LanguagePageData> = {
     },
     metadata: {
       title: "Buddhist Biodata Maker | Create Buddhist Marriage Biodata Online Free",
-      description: "Create Buddhist marriage biodata online free. Clean templates with PDF, Word and Image download.",
+      description: "Create Buddhist marriage biodata online free. Clean templates with PDF, PNG and JPG download.",
       keywords: "buddhist biodata, buddhist biodata maker, buddhist marriage biodata, buddhist biodata format",
     },
   },

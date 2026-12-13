@@ -1,9 +1,15 @@
-"use client";
+'use client';
 
 import React from 'react';
 import { BiodataForm, FieldVisibility, defaultFieldVisibility } from '@/app/types/biodata';
-import { TemplateConfig } from '@/app/types/template';
+import { PhotoShape, TemplateConfig } from '@/app/types/template';
 import { useLanguage } from '@/app/context/LanguageContext';
+import {
+  BorderLayer,
+  OrnamentalDivider,
+  PaperPatternLayer,
+  SacredMotif,
+} from './TemplateArtwork';
 
 type Props = {
   data: BiodataForm;
@@ -11,486 +17,936 @@ type Props = {
   id?: string;
   visibility?: FieldVisibility;
   watermark?: boolean;
+  photoShapeOverride?: PhotoShape;
 };
 
-// SVG Motifs
-const GaneshaIcon = ({ color }: { color: string }) => (
-  <svg className="w-14 h-14 mx-auto" viewBox="0 0 100 100" fill={color}>
-    <path d="M50 5 C30 5, 20 20, 20 40 C20 50, 25 60, 30 65 C28 75, 20 85, 10 90 C25 90, 35 80, 40 70 C45 72, 50 72, 55 70 C60 80, 70 90, 85 90 C75 85, 67 75, 65 65 C70 60, 75 50, 75 40 C75 20, 65 5, 50 5 Z M35 30 A 4 4 0 1 1 35 38 A 4 4 0 1 1 35 30 Z M65 30 A 4 4 0 1 1 65 38 A 4 4 0 1 1 65 30 Z M50 45 C45 45, 42 50, 42 55 C42 65, 50 70, 50 75 C50 78, 48 80, 45 80 C40 80, 38 75, 38 72 L32 72 C32 78, 38 86, 45 86 C52 86, 56 81, 56 75 C56 68, 48 62, 48 55 C48 52, 49 50, 50 50 Z" />
-  </svg>
-);
+type FieldItem = {
+  label: string;
+  value?: string;
+  key?: keyof BiodataForm;
+};
 
-const OmIcon = ({ color }: { color: string }) => (
-  <div className="text-4xl font-bold text-center leading-none" style={{ color }}>
-    ॐ
-  </div>
-);
-
-const SwastikIcon = ({ color }: { color: string }) => (
-  <div className="text-4xl font-bold text-center leading-none" style={{ color }}>
-    卐
-  </div>
-);
-
-const LotusIcon = ({ color }: { color: string }) => (
-  <svg className="w-12 h-12 mx-auto" viewBox="0 0 100 100" fill={color}>
-    <path d="M50 15 C40 30, 25 35, 15 50 C25 50, 35 45, 50 65 C65 45, 75 50, 85 50 C75 35, 60 30, 50 15 Z M50 65 C35 70, 20 60, 5 65 C15 75, 35 85, 50 95 C65 85, 85 75, 95 65 C80 60, 65 70, 50 65 Z" />
-  </svg>
-);
-
-const RadhaKrishnaIcon = ({ color }: { color: string }) => (
-  <div className="text-center font-serif text-lg font-bold tracking-widest" style={{ color }}>
-    ✦ || Shree Radha Krishna Prasanna || ✦
-  </div>
-);
-
-// Filigree SVG Corner Graphic (matching attached PDF sample)
-const FiligreeCorner = ({ color }: { color: string }) => (
-  <svg className="w-24 h-24" viewBox="0 0 100 100" fill="none" stroke={color} strokeWidth="2">
-    <path d="M 0 15 C 20 15, 30 5, 45 0 L 100 0" stroke={color} strokeWidth="2" />
-    <path d="M 15 0 C 15 20, 5 30, 0 45 L 0 100" stroke={color} strokeWidth="2" />
-    <path d="M 10 10 Q 35 10 35 35 Q 10 35 10 10" stroke={color} fill={`${color}20`} strokeWidth="1.5" />
-    <circle cx="22" cy="22" r="6" fill={color} />
-    <path d="M 25 5 C 40 10, 50 25, 40 40 C 25 50, 10 40, 5 25" stroke={color} strokeWidth="1.5" />
-    <circle cx="42" cy="15" r="3" fill={color} />
-    <circle cx="15" cy="42" r="3" fill={color} />
-  </svg>
-);
-
-export default function GenericTemplate({ data, config, id, visibility = defaultFieldVisibility, watermark = false }: Props) {
-  const { layout, colors, fonts, borderStyle, headerStyle, sectionStyle, symbol } = config;
+export default function GenericTemplate({
+  data,
+  config,
+  id,
+  visibility = defaultFieldVisibility,
+  watermark = false,
+  photoShapeOverride,
+}: Props) {
+  const { layout, colors, fonts, borderStyle, headerStyle, sectionStyle, symbol, paperPattern } = config;
+  const photoShape = photoShapeOverride || config.photoShape || 'rounded';
   const { t } = useLanguage();
 
-  // Container style for A4 page dimensions
+  const accent = colors.accent || colors.primary;
+  const muted = colors.muted || colors.text;
+
+  const isDarkTheme =
+    colors.background.toLowerCase().startsWith('#0') ||
+    colors.background.toLowerCase().startsWith('#1');
+
   const containerStyle: React.CSSProperties = {
     width: '794px',
     minHeight: '1123px',
     backgroundColor: colors.background,
     color: colors.text,
     fontFamily: fonts.body,
-    padding: '36px',
+    padding: '40px 44px',
     position: 'relative',
     boxSizing: 'border-box',
     overflow: 'hidden',
+    userSelect: 'none',
+    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.14)',
   };
 
-  // Render Symbol Header
-  const renderSymbol = () => {
-    if (symbol === 'none') return null;
-    return (
-      <div className="mb-2 text-center">
-        {symbol === 'ganesha' && <GaneshaIcon color={colors.primary} />}
-        {symbol === 'om' && <OmIcon color={colors.primary} />}
-        {symbol === 'swastik' && <SwastikIcon color={colors.primary} />}
-        {symbol === 'lotus' && <LotusIcon color={colors.primary} />}
-        {symbol === 'radha-krishna' && <RadhaKrishnaIcon color={colors.primary} />}
-      </div>
-    );
-  };
-
-  // Section Header Styling
-  const sectionHeaderStyles: Record<string, React.CSSProperties> = {
-    simple: {
-      fontSize: '16px',
-      fontWeight: 'bold',
-      color: colors.primary,
-      marginBottom: '12px',
-      borderBottom: `2px solid ${colors.border}`,
-      paddingBottom: '4px',
-      textTransform: 'uppercase',
-      letterSpacing: '1px',
-    },
-    boxed: {
-      fontSize: '16px',
-      fontWeight: 'bold',
-      backgroundColor: colors.secondary,
-      color: colors.primary,
-      padding: '6px 14px',
-      marginBottom: '12px',
-      borderRadius: '4px',
-      borderLeft: `4px solid ${colors.primary}`,
-    },
-    underlined: {
-      fontSize: '16px',
-      fontWeight: 'bold',
-      color: colors.primary,
-      borderBottom: `2px solid ${colors.primary}`,
-      paddingBottom: '4px',
-      marginBottom: '12px',
-      display: 'inline-block',
-    },
-    background: {
-      fontSize: '16px',
-      fontWeight: 'bold',
-      backgroundColor: colors.primary,
-      color: colors.headerText || '#ffffff',
-      padding: '6px 16px',
-      marginBottom: '12px',
-      borderRadius: '20px',
-      display: 'inline-block',
-    },
-    ribbon: {
-      fontSize: '16px',
-      fontWeight: 'bold',
-      backgroundColor: colors.primary,
-      color: colors.headerText || '#ffffff',
-      padding: '6px 18px',
-      marginBottom: '12px',
-      borderRadius: '4px',
-      boxShadow: `0 2px 6px ${colors.primary}40`,
-      display: 'inline-block',
-    },
-    'gold-accent': {
-      fontSize: '17px',
-      fontWeight: 'bold',
-      backgroundColor: colors.primary,
-      color: colors.headerText || '#ffffff',
-      padding: '6px 20px',
-      marginBottom: '12px',
-      borderRadius: '20px',
-      boxShadow: `0 3px 8px ${colors.primary}30`,
-      display: 'inline-block',
-      letterSpacing: '1px',
-    },
-    'cursive-center': {
-      fontSize: '24px',
-      fontWeight: 'bold',
-      color: colors.primary,
-      textAlign: 'center',
-      marginBottom: '16px',
-      fontFamily: 'Playfair Display, Georgia, serif',
-    },
-  };
-
-  const labelStyle: React.CSSProperties = {
-    fontWeight: '700',
-    width: layout === 'circle-avatar-center' ? '32%' : layout === 'modern-sidebar' ? '100%' : '36%',
-    color: colors.primary,
-    padding: '4px 0',
-  };
-
-  const valueStyle: React.CSSProperties = {
-    width: layout === 'circle-avatar-center' ? '68%' : layout === 'modern-sidebar' ? '100%' : '64%',
-    padding: '4px 0',
-    fontWeight: '600',
-    color: colors.text,
-  };
-
-  const rowStyle: React.CSSProperties = {
-    display: layout === 'modern-sidebar' ? 'block' : 'flex',
-    marginBottom: '4px',
-    fontSize: '14px',
-    lineHeight: '1.5',
-  };
-
-  const renderField = (label: string, value: string, key?: keyof BiodataForm) => {
-    if (!value) return null;
-    if (key && visibility[key] === false) return null;
-
-    return (
-      <div style={rowStyle}>
-        <span style={labelStyle}>{label} :</span>
-        <span style={valueStyle}>{value}</span>
-      </div>
-    );
-  };
-
-  const renderSection = (title: string, content: React.ReactNode) => (
-    <div style={{ marginBottom: '22px' }}>
-      <div style={sectionHeaderStyles[sectionStyle] || sectionHeaderStyles.simple}>
-        {title}
-      </div>
-      <div style={{ fontSize: '14px', lineHeight: '1.5', marginTop: '6px' }}>{content}</div>
-    </div>
-  );
-
-  // Border Outer Style Wrapper
-  const getBorderStyle = (): React.CSSProperties => {
-    switch (borderStyle) {
-      case 'gold-filigree-corners':
-        return {
-          border: `2px solid ${colors.primary}`,
-          padding: '30px',
-          position: 'relative',
-        };
-      case 'simple':
-        return { border: `2px solid ${colors.border}`, padding: '24px' };
-      case 'double':
-        return { border: `5px double ${colors.border}`, padding: '24px' };
-      case 'decorated':
-        return {
-          border: `3px solid ${colors.primary}`,
-          outline: `2px dashed ${colors.accent}`,
-          outlineOffset: '-8px',
-          padding: '26px',
-        };
-      case 'ornate-gold':
-        return {
-          border: `4px double ${colors.primary}`,
-          boxShadow: `inset 0 0 0 6px ${colors.secondary}, inset 0 0 0 9px ${colors.primary}`,
-          padding: '28px',
-        };
+  const getPhotoBorderRadius = (shape: PhotoShape): string => {
+    switch (shape) {
+      case 'circle':
+        return '9999px';
+      case 'arch':
+        return '90px 90px 10px 10px';
+      case 'oval':
+        return '50% / 44%';
       default:
-        return { padding: '24px' };
+        return '10px';
     }
   };
 
-  return (
-    <div id={id} style={containerStyle} className="shadow-2xl select-none">
-      {/* Watermark for preview mode */}
-      {watermark && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10 z-50 transform -rotate-45">
-          <span className="text-7xl font-bold tracking-widest uppercase border-4 border-current px-8 py-4">
-            PREVIEW ONLY
+  const renderPhoto = (size: 'sm' | 'md' | 'lg' = 'md') => {
+    if (visibility.photo === false || !data.photo) return null;
+
+    const dims =
+      size === 'lg'
+        ? { w: '176px', h: photoShape === 'circle' ? '176px' : '206px' }
+        : size === 'sm'
+          ? { w: '144px', h: photoShape === 'circle' ? '144px' : '172px' }
+          : { w: '162px', h: photoShape === 'circle' ? '162px' : '196px' };
+
+    return (
+      <div style={{ display: 'inline-block', position: 'relative' }}>
+        <div
+          style={{
+            padding: '4px',
+            borderRadius: getPhotoBorderRadius(photoShape),
+            border: `2px solid ${accent}`,
+            backgroundColor: colors.background,
+            boxShadow: `0 8px 22px ${isDarkTheme ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.12)'}`,
+          }}
+        >
+          <img
+            src={data.photo}
+            alt="Candidate Photo"
+            crossOrigin="anonymous"
+            style={{
+              width: dims.w,
+              height: dims.h,
+              objectFit: 'cover',
+              display: 'block',
+              borderRadius: getPhotoBorderRadius(photoShape),
+              border: `1.5px solid ${colors.primary}`,
+            }}
+          />
+        </div>
+      </div>
+    );
+  };
+
+  // Collect custom fields per section
+  const getCustomFields = (section: 'personal' | 'family' | 'contact'): FieldItem[] => {
+    return (data.customFields || [])
+      .filter((f) => ((!f.section && section === 'personal') || f.section === section) && f.value?.trim())
+      .map((f) => ({ label: f.label || 'Info', value: f.value }));
+  };
+
+  const personalItems: FieldItem[] = [
+    { label: t.form.fullName, value: data.name, key: 'name' },
+    { label: t.form.dob, value: data.dateOfBirth, key: 'dateOfBirth' },
+    { label: t.form.tob, value: data.timeOfBirth, key: 'timeOfBirth' },
+    { label: t.form.pob, value: data.placeOfBirth, key: 'placeOfBirth' },
+    { label: t.form.height, value: data.height, key: 'height' },
+    { label: t.form.complexion, value: data.complexion, key: 'complexion' },
+    { label: t.form.bloodGroup, value: data.bloodGroup, key: 'bloodGroup' },
+    { label: t.form.religion, value: data.religious, key: 'religious' },
+    { label: t.form.caste, value: data.caste, key: 'caste' },
+    { label: t.form.subCaste, value: data.subCaste, key: 'subCaste' },
+    { label: t.form.gotra, value: data.gotra, key: 'gotra' },
+    { label: t.form.rashi, value: data.rashi, key: 'rashi' },
+    { label: t.form.nakshatra, value: data.nakshatra, key: 'nakshatra' },
+    { label: t.form.manglik, value: data.manglik, key: 'manglik' },
+    { label: t.form.gan, value: data.gan, key: 'gan' },
+    { label: t.form.education, value: data.education, key: 'education' },
+    { label: t.form.occupation, value: data.occupation, key: 'occupation' },
+    { label: t.form.salary, value: data.salary, key: 'salary' },
+    { label: t.form.languages, value: data.languages, key: 'languages' },
+    { label: t.form.hobbies, value: data.hobbies, key: 'hobbies' },
+    ...getCustomFields('personal'),
+  ];
+
+  const familyItems: FieldItem[] = [
+    { label: t.form.fatherName, value: data.fatherName, key: 'fatherName' },
+    { label: t.form.fatherOcc, value: data.fatherOccupation, key: 'fatherOccupation' },
+    { label: t.form.motherName, value: data.motherName, key: 'motherName' },
+    { label: t.form.motherOcc, value: data.motherOccupation, key: 'motherOccupation' },
+    { label: t.form.brothers, value: data.brothers, key: 'brothers' },
+    { label: t.form.sisters, value: data.sisters, key: 'sisters' },
+    ...getCustomFields('family'),
+  ];
+
+  const contactItems: FieldItem[] = [
+    { label: t.form.contactPerson, value: data.contactPerson, key: 'contactPerson' },
+    { label: t.form.contactNo, value: data.contactNumber, key: 'contactNumber' },
+    { label: t.form.email, value: data.email, key: 'email' },
+    { label: t.form.address, value: data.address, key: 'address' },
+    ...getCustomFields('contact'),
+  ];
+
+  const filterVisible = (items: FieldItem[]) =>
+    items.filter((item) => {
+      if (!item.value || !item.value.trim()) return false;
+      if (item.key && visibility[item.key] === false) return false;
+      return true;
+    });
+
+  const visiblePersonal = filterVisible(personalItems);
+  const visibleFamily = filterVisible(familyItems);
+  const visibleContact = filterVisible(contactItems);
+
+  const renderSectionTitle = (title: string, forceCentered = false) => {
+    const centered = forceCentered || layout === 'centered' || layout === 'circle-avatar-center' || sectionStyle === 'cursive-center' || sectionStyle === 'ornamental-divider';
+
+    if (sectionStyle === 'ornamental-divider') {
+      return (
+        <div style={{ marginBottom: '12px' }}>
+          <div
+            style={{
+              fontSize: '15px',
+              fontWeight: 700,
+              fontFamily: fonts.heading,
+              color: colors.primary,
+              letterSpacing: '2px',
+              textTransform: 'uppercase',
+              textAlign: centered ? 'center' : 'left',
+            }}
+          >
+            {title}
+          </div>
+          <OrnamentalDivider primary={colors.primary} accent={accent} />
+        </div>
+      );
+    }
+
+    if (sectionStyle === 'cursive-center') {
+      return (
+        <div style={{ textAlign: 'center', marginBottom: '12px' }}>
+          <div
+            style={{
+              fontSize: '19px',
+              fontWeight: 700,
+              fontFamily: fonts.heading,
+              color: colors.primary,
+              letterSpacing: '1px',
+            }}
+          >
+            ~ {title} ~
+          </div>
+          <div
+            style={{
+              width: '80px',
+              height: '2px',
+              backgroundColor: accent,
+              margin: '4px auto 0 auto',
+              opacity: 0.6,
+            }}
+          />
+        </div>
+      );
+    }
+
+    if (sectionStyle === 'ribbon' || sectionStyle === 'gold-accent' || sectionStyle === 'background') {
+      return (
+        <div style={{ marginBottom: '12px', textAlign: centered ? 'center' : 'left' }}>
+          <span
+            style={{
+              display: 'inline-block',
+              fontSize: '12.5px',
+              fontWeight: 700,
+              fontFamily: fonts.heading,
+              backgroundColor: colors.primary,
+              color: colors.headerText || '#ffffff',
+              padding: '5px 18px',
+              borderRadius: sectionStyle === 'gold-accent' ? '999px' : '4px',
+              letterSpacing: '1.8px',
+              textTransform: 'uppercase',
+              border: `1px solid ${accent}`,
+            }}
+          >
+            {title}
           </span>
+        </div>
+      );
+    }
+
+    if (sectionStyle === 'boxed') {
+      return (
+        <div
+          style={{
+            fontSize: '13.5px',
+            fontWeight: 700,
+            fontFamily: fonts.heading,
+            backgroundColor: colors.secondary,
+            color: colors.primary,
+            padding: '6px 14px',
+            marginBottom: '12px',
+            borderRadius: '4px',
+            borderLeft: `4px solid ${accent}`,
+            letterSpacing: '1.2px',
+            textTransform: 'uppercase',
+          }}
+        >
+          {title}
+        </div>
+      );
+    }
+
+    // simple / underlined
+    return (
+      <div
+        style={{
+          fontSize: '14px',
+          fontWeight: 700,
+          fontFamily: fonts.heading,
+          color: colors.primary,
+          marginBottom: '10px',
+          borderBottom: `1.5px solid ${accent}`,
+          paddingBottom: '4px',
+          textTransform: 'uppercase',
+          letterSpacing: '1.5px',
+          textAlign: centered ? 'center' : 'left',
+        }}
+      >
+        {title}
+      </div>
+    );
+  };
+
+  const renderHeaderBanner = () => {
+    const titleText =
+      data.biodataTitle && visibility.biodataTitle !== false
+        ? data.biodataTitle
+        : t.template.biodata;
+
+    if (headerStyle === 'royal-banner' || headerStyle === 'center-title-maroon') {
+      return (
+        <div
+          style={{
+            textAlign: 'center',
+            backgroundColor: colors.headerBg || colors.primary,
+            color: colors.headerText || '#ffffff',
+            padding: '10px 20px',
+            borderRadius: headerStyle === 'center-title-maroon' ? '2px' : '6px',
+            border: `1.5px solid ${accent}`,
+            marginBottom: '18px',
+            boxShadow: isDarkTheme ? 'none' : `0 4px 14px ${colors.primary}26`,
+          }}
+        >
+          <h1
+            style={{
+              fontSize: '22px',
+              fontWeight: 700,
+              fontFamily: fonts.heading,
+              margin: 0,
+              textTransform: 'uppercase',
+              letterSpacing: '4px',
+            }}
+          >
+            {titleText}
+          </h1>
+        </div>
+      );
+    }
+
+    if (headerStyle === 'sacred-header') {
+      return (
+        <div style={{ textAlign: 'center', marginBottom: '16px' }}>
+          <div
+            style={{
+              display: 'inline-block',
+              padding: '6px 28px',
+              borderTop: `1.5px solid ${accent}`,
+              borderBottom: `1.5px solid ${accent}`,
+            }}
+          >
+            <h1
+              style={{
+                fontSize: '23px',
+                fontWeight: 700,
+                fontFamily: fonts.heading,
+                color: colors.primary,
+                margin: 0,
+                textTransform: 'uppercase',
+                letterSpacing: '3.5px',
+              }}
+            >
+              {titleText}
+            </h1>
+          </div>
+        </div>
+      );
+    }
+
+    if (headerStyle === 'boxed' || headerStyle === 'centered-box') {
+      return (
+        <div
+          style={{
+            textAlign: 'center',
+            backgroundColor: colors.secondary,
+            border: `1.5px solid ${accent}`,
+            padding: '8px 18px',
+            borderRadius: '4px',
+            marginBottom: '18px',
+          }}
+        >
+          <h1
+            style={{
+              fontSize: '22px',
+              fontWeight: 700,
+              fontFamily: fonts.heading,
+              color: colors.primary,
+              margin: 0,
+              textTransform: 'uppercase',
+              letterSpacing: '3px',
+            }}
+          >
+            {titleText}
+          </h1>
+        </div>
+      );
+    }
+
+    return (
+      <div
+        style={{
+          textAlign: layout === 'minimal' ? 'left' : 'center',
+          paddingBottom: '8px',
+          marginBottom: '18px',
+          borderBottom: `2px solid ${colors.primary}`,
+        }}
+      >
+        <h1
+          style={{
+            fontSize: layout === 'minimal' ? '20px' : '24px',
+            fontWeight: 700,
+            fontFamily: fonts.heading,
+            color: colors.primary,
+            margin: 0,
+            textTransform: 'uppercase',
+            letterSpacing: '3px',
+          }}
+        >
+          {titleText}
+        </h1>
+      </div>
+    );
+  };
+
+  const renderKeyValueRows = (items: FieldItem[], twoColumn = false) => {
+    if (items.length === 0) return null;
+
+    if (twoColumn) {
+      return (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            columnGap: '22px',
+            rowGap: '6px',
+          }}
+        >
+          {items.map((item, idx) => (
+            <div
+              key={`${item.label}-${idx}`}
+              style={{
+                display: 'flex',
+                alignItems: 'baseline',
+                fontSize: '12.8px',
+                lineHeight: 1.45,
+                paddingBottom: '4px',
+                borderBottom: `1px dashed ${accent}33`,
+              }}
+            >
+              <span
+                style={{
+                  width: '42%',
+                  flexShrink: 0,
+                  fontWeight: 700,
+                  color: colors.primary,
+                  paddingRight: '6px',
+                }}
+              >
+                {item.label}
+              </span>
+              <span style={{ color: muted, paddingRight: '6px', fontWeight: 600 }}>:</span>
+              <span style={{ flex: 1, fontWeight: 500, color: colors.text, wordBreak: 'break-word' }}>
+                {item.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+        {items.map((item, idx) => (
+          <div
+            key={`${item.label}-${idx}`}
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              fontSize: '13.2px',
+              lineHeight: 1.48,
+            }}
+          >
+            <span
+              style={{
+                width: '35%',
+                flexShrink: 0,
+                fontWeight: 700,
+                color: colors.primary,
+              }}
+            >
+              {item.label}
+            </span>
+            <span style={{ width: '16px', flexShrink: 0, fontWeight: 700, color: accent }}>:</span>
+            <span style={{ flex: 1, fontWeight: 500, color: colors.text, wordBreak: 'break-word' }}>
+              {item.value}
+            </span>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  const renderSacredInvocation = () => (
+    <>
+      <SacredMotif symbol={symbol} primary={colors.primary} accent={accent} />
+      {data.godName && visibility.godName !== false && (
+        <div
+          style={{
+            textAlign: 'center',
+            marginBottom: '10px',
+            fontWeight: 700,
+            fontSize: '12.5px',
+            letterSpacing: '2px',
+            textTransform: 'uppercase',
+            color: colors.primary,
+            fontFamily: fonts.heading,
+          }}
+        >
+          {data.godName}
+        </div>
+      )}
+    </>
+  );
+
+  return (
+    <div id={id} style={containerStyle}>
+      {/* Background texture */}
+      <PaperPatternLayer pattern={paperPattern} primary={colors.primary} accent={accent} />
+
+      {/* Outer decorative borders */}
+      <BorderLayer
+        borderStyle={borderStyle}
+        primary={colors.primary}
+        accent={accent}
+        secondary={colors.secondary}
+      />
+
+      {/* Preview Watermark Overlay (subtle & tiled so user can still read everything clearly) */}
+      {watermark && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-around',
+            pointerEvents: 'none',
+            zIndex: 40,
+            overflow: 'hidden',
+          }}
+        >
+          {[0, 1, 2].map((row) => (
+            <div
+              key={row}
+              style={{
+                transform: 'rotate(-28deg)',
+                fontSize: '34px',
+                fontWeight: 800,
+                letterSpacing: '6px',
+                textTransform: 'uppercase',
+                color: isDarkTheme ? 'rgba(255,255,255,0.12)' : 'rgba(120, 40, 20, 0.10)',
+                border: `2px dashed ${isDarkTheme ? 'rgba(255,255,255,0.16)' : 'rgba(120, 40, 20, 0.14)'}`,
+                padding: '8px 28px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              PREVIEW • UNLOCK TO DOWNLOAD
+            </div>
+          ))}
         </div>
       )}
 
-      {/* Filigree Corner Artwork (for PDF reference template style) */}
-      {(borderStyle === 'gold-filigree-corners' || borderStyle === 'ornate-gold') && (
-        <>
-          <div className="absolute top-4 left-4">
-            <FiligreeCorner color={colors.primary} />
-          </div>
-          <div className="absolute top-4 right-4 transform rotate-90">
-            <FiligreeCorner color={colors.primary} />
-          </div>
-          <div className="absolute bottom-4 left-4 transform -rotate-90">
-            <FiligreeCorner color={colors.primary} />
-          </div>
-          <div className="absolute bottom-4 right-4 transform rotate-180">
-            <FiligreeCorner color={colors.primary} />
-          </div>
-        </>
-      )}
+      {/* Main Content Layer */}
+      <div style={{ position: 'relative', zIndex: 5, padding: '8px 10px' }}>
+        {/* LAYOUT 1: MODERN SIDEBAR (Executive two-tone split) */}
+        {layout === 'modern-sidebar' && (
+          <div>
+            {renderSacredInvocation()}
+            {renderHeaderBanner()}
 
-      <div style={{ ...getBorderStyle(), minHeight: '100%', height: '100%', position: 'relative' }}>
-        
-        {/* Sacred Icon Motif Header */}
-        {renderSymbol()}
+            <div style={{ display: 'flex', gap: '24px', alignItems: 'stretch' }}>
+              {/* Left Sidebar */}
+              <div
+                style={{
+                  width: '248px',
+                  flexShrink: 0,
+                  backgroundColor: colors.secondary,
+                  border: `1px solid ${accent}55`,
+                  borderRadius: '10px',
+                  padding: '20px 16px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '18px',
+                }}
+              >
+                <div style={{ textAlign: 'center' }}>{renderPhoto('md')}</div>
 
-        {/* Sacred Line */}
-        {data.godName && visibility.godName !== false && (
-          <div className="text-center mb-4 font-bold text-sm tracking-widest uppercase" style={{ color: colors.primary }}>
-            {data.godName}
+                <div style={{ textAlign: 'center', borderBottom: `1px solid ${accent}44`, paddingBottom: '12px' }}>
+                  <h2
+                    style={{
+                      fontSize: '20px',
+                      fontWeight: 700,
+                      fontFamily: fonts.heading,
+                      color: colors.primary,
+                      margin: '0 0 4px 0',
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    {data.name || 'Candidate Name'}
+                  </h2>
+                  {data.occupation && visibility.occupation !== false && (
+                    <p style={{ fontSize: '12px', fontWeight: 600, color: colors.text, margin: '2px 0' }}>
+                      {data.occupation}
+                    </p>
+                  )}
+                  {data.placeOfBirth && visibility.placeOfBirth !== false && (
+                    <p style={{ fontSize: '11.5px', color: muted, margin: '2px 0 0 0' }}>
+                      {data.placeOfBirth}
+                    </p>
+                  )}
+                </div>
+
+                {/* Quick Snapshot */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px' }}>
+                  {data.dateOfBirth && visibility.dateOfBirth !== false && (
+                    <div>
+                      <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '1px', color: accent, fontWeight: 700 }}>
+                        {t.form.dob}
+                      </div>
+                      <div style={{ fontWeight: 600, color: colors.text }}>{data.dateOfBirth}</div>
+                    </div>
+                  )}
+                  {data.height && visibility.height !== false && (
+                    <div>
+                      <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '1px', color: accent, fontWeight: 700 }}>
+                        {t.form.height}
+                      </div>
+                      <div style={{ fontWeight: 600, color: colors.text }}>{data.height}</div>
+                    </div>
+                  )}
+                  {data.education && visibility.education !== false && (
+                    <div>
+                      <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '1px', color: accent, fontWeight: 700 }}>
+                        {t.form.education}
+                      </div>
+                      <div style={{ fontWeight: 600, color: colors.text }}>{data.education}</div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Contact in Sidebar */}
+                {visibleContact.length > 0 && (
+                  <div style={{ borderTop: `1px solid ${accent}44`, paddingTop: '12px' }}>
+                    <div
+                      style={{
+                        fontSize: '11.5px',
+                        fontWeight: 700,
+                        fontFamily: fonts.heading,
+                        color: colors.primary,
+                        letterSpacing: '1.5px',
+                        textTransform: 'uppercase',
+                        marginBottom: '8px',
+                      }}
+                    >
+                      {t.form.contact}
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', fontSize: '12px' }}>
+                      {visibleContact.map((item, idx) => (
+                        <div key={idx}>
+                          <div style={{ fontSize: '10px', color: accent, fontWeight: 700 }}>{item.label}</div>
+                          <div style={{ color: colors.text, fontWeight: 500, wordBreak: 'break-word' }}>{item.value}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Right Content Column */}
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                {visiblePersonal.length > 0 && (
+                  <div>
+                    {renderSectionTitle(t.form.basicInfo)}
+                    {renderKeyValueRows(visiblePersonal)}
+                  </div>
+                )}
+                {visibleFamily.length > 0 && (
+                  <div>
+                    {renderSectionTitle(t.form.family)}
+                    {renderKeyValueRows(visibleFamily)}
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         )}
 
-        {/* Circular Avatar Center Layout (Matching PDF Screenshot Page 1) */}
-        {layout === 'circle-avatar-center' ? (
+        {/* LAYOUT 2: ROYAL GRID (Luxury 2-column heritage layout) */}
+        {layout === 'royal-grid' && (
           <div>
-            {/* Center Circular Photo Frame */}
-            {visibility.photo !== false && data.photo && (
-              <div className="text-center my-4">
-                <img
-                  src={data.photo}
-                  alt="Candidate Photo"
-                  className="w-48 h-48 rounded-full object-cover border-4 border-amber-600 shadow-xl mx-auto"
-                />
+            {renderSacredInvocation()}
+            {renderHeaderBanner()}
+
+            {/* Hero Spotlight Row */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '24px',
+                backgroundColor: `${colors.secondary}`,
+                border: `1px solid ${accent}66`,
+                borderRadius: '8px',
+                padding: '16px 20px',
+                marginBottom: '20px',
+              }}
+            >
+              {renderPhoto('md')}
+              <div style={{ flex: 1 }}>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    letterSpacing: '2px',
+                    textTransform: 'uppercase',
+                    color: accent,
+                    marginBottom: '4px',
+                  }}
+                >
+                  Profile Overview
+                </div>
+                <h2
+                  style={{
+                    fontSize: '26px',
+                    fontWeight: 700,
+                    fontFamily: fonts.heading,
+                    color: colors.primary,
+                    margin: '0 0 6px 0',
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {data.name || 'Candidate Name'}
+                </h2>
+                {data.occupation && visibility.occupation !== false && (
+                  <p style={{ fontSize: '13.5px', fontWeight: 600, color: colors.text, margin: '0 0 4px 0' }}>
+                    {data.occupation}
+                  </p>
+                )}
+                {data.education && visibility.education !== false && (
+                  <p style={{ fontSize: '12.5px', color: muted, margin: '0 0 8px 0' }}>
+                    {data.education}
+                  </p>
+                )}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '6px' }}>
+                  {data.dateOfBirth && visibility.dateOfBirth !== false && (
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: colors.primary,
+                        backgroundColor: colors.background,
+                        border: `1px solid ${accent}66`,
+                        padding: '3px 10px',
+                        borderRadius: '999px',
+                      }}
+                    >
+                      DOB: {data.dateOfBirth}
+                    </span>
+                  )}
+                  {data.height && visibility.height !== false && (
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: colors.primary,
+                        backgroundColor: colors.background,
+                        border: `1px solid ${accent}66`,
+                        padding: '3px 10px',
+                        borderRadius: '999px',
+                      }}
+                    >
+                      Height: {data.height}
+                    </span>
+                  )}
+                  {data.placeOfBirth && visibility.placeOfBirth !== false && (
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: colors.primary,
+                        backgroundColor: colors.background,
+                        border: `1px solid ${accent}66`,
+                        padding: '3px 10px',
+                        borderRadius: '999px',
+                      }}
+                    >
+                      {data.placeOfBirth}
+                    </span>
+                  )}
+                </div>
               </div>
-            )}
-
-            {/* Candidate Name Centered Banner */}
-            <div className="text-center my-6">
-              <h1
-                style={{
-                  fontSize: '32px',
-                  fontWeight: '800',
-                  color: colors.primary,
-                  fontFamily: fonts.heading,
-                  letterSpacing: '0.5px',
-                }}
-              >
-                {data.name}
-              </h1>
             </div>
 
-            {/* Personal Details List */}
-            <div className="max-w-xl mx-auto space-y-1">
-              {renderField(t.form.dob, data.dateOfBirth, 'dateOfBirth')}
-              {renderField(t.form.pob, data.placeOfBirth, 'placeOfBirth')}
-              {renderField(t.form.tob, data.timeOfBirth, 'timeOfBirth')}
-              {renderField(t.form.rashi, data.rashi, 'rashi')}
-              {renderField(t.form.bloodGroup, data.bloodGroup, 'bloodGroup')}
-              {renderField(t.form.height, data.height, 'height')}
-              {renderField(t.form.complexion, data.complexion, 'complexion')}
-              {renderField(t.form.education, data.education, 'education')}
-              {renderField(t.form.occupation, data.occupation, 'occupation')}
-              {renderField(t.form.email, data.email, 'email')}
-              {renderField(t.form.contactNo, data.contactNumber, 'contactNumber')}
-              {renderField(t.form.salary, data.salary, 'salary')}
-            </div>
-
-            {/* Family & Contact Details */}
-            <div className="mt-8 space-y-6 max-w-xl mx-auto">
-              {renderSection(
-                t.form.family,
-                <>
-                  {renderField(t.form.fatherName, data.fatherName, 'fatherName')}
-                  {renderField(t.form.fatherOcc, data.fatherOccupation, 'fatherOccupation')}
-                  {renderField(t.form.motherName, data.motherName, 'motherName')}
-                  {renderField(t.form.motherOcc, data.motherOccupation, 'motherOccupation')}
-                  {renderField(t.form.brothers, data.brothers, 'brothers')}
-                  {renderField(t.form.sisters, data.sisters, 'sisters')}
-                </>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+              {visiblePersonal.length > 0 && (
+                <div>
+                  {renderSectionTitle(t.form.basicInfo, true)}
+                  {renderKeyValueRows(visiblePersonal, true)}
+                </div>
               )}
 
-              {renderSection(
-                t.form.contact,
-                <>
-                  {renderField(t.form.contactPerson, data.contactPerson, 'contactPerson')}
-                  {renderField(t.form.contactNo, data.contactNumber, 'contactNumber')}
-                  {renderField(t.form.address, data.address, 'address')}
-                </>
-              )}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                {visibleFamily.length > 0 && (
+                  <div
+                    style={{
+                      backgroundColor: `${colors.secondary}99`,
+                      border: `1px solid ${accent}44`,
+                      borderRadius: '6px',
+                      padding: '12px 14px',
+                    }}
+                  >
+                    {renderSectionTitle(t.form.family)}
+                    {renderKeyValueRows(visibleFamily)}
+                  </div>
+                )}
+                {visibleContact.length > 0 && (
+                  <div
+                    style={{
+                      backgroundColor: `${colors.secondary}99`,
+                      border: `1px solid ${accent}44`,
+                      borderRadius: '6px',
+                      padding: '12px 14px',
+                    }}
+                  >
+                    {renderSectionTitle(t.form.contact)}
+                    {renderKeyValueRows(visibleContact)}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        ) : (
-          /* Standard Layout Render */
+        )}
+
+        {/* LAYOUT 3: CIRCLE AVATAR CENTER & CENTERED INVITATION */}
+        {(layout === 'circle-avatar-center' || layout === 'centered') && (
           <div>
-            {/* Header Title */}
-            <div
-              className="text-center mb-6 py-2.5"
-              style={
-                headerStyle === 'royal-banner'
-                  ? {
-                      backgroundColor: colors.headerBg || colors.primary,
-                      color: colors.headerText || '#ffffff',
-                      borderRadius: '6px',
-                      boxShadow: `0 4px 12px ${colors.primary}35`,
-                    }
-                  : { borderBottom: `2px solid ${colors.primary}` }
-              }
-            >
+            {renderSacredInvocation()}
+            {layout === 'centered' && renderHeaderBanner()}
+
+            <div style={{ textAlign: 'center', margin: '8px 0 18px 0' }}>
+              {renderPhoto('lg')}
               <h1
                 style={{
                   fontSize: '28px',
-                  fontWeight: '800',
+                  fontWeight: 700,
+                  color: colors.primary,
                   fontFamily: fonts.heading,
-                  margin: 0,
-                  textTransform: 'uppercase',
-                  letterSpacing: '3px',
+                  letterSpacing: '1px',
+                  margin: '12px 0 4px 0',
                 }}
               >
-                {data.biodataTitle && visibility.biodataTitle !== false ? data.biodataTitle : t.template.biodata}
+                {data.name || 'Candidate Name'}
               </h1>
+              {(data.occupation || data.education) && (
+                <p style={{ fontSize: '13px', color: muted, fontWeight: 500, margin: 0 }}>
+                  {[
+                    visibility.occupation !== false ? data.occupation : '',
+                    visibility.education !== false ? data.education : '',
+                  ]
+                    .filter(Boolean)
+                    .join('  •  ')}
+                </p>
+              )}
             </div>
 
-            {/* Main Content */}
-            <div style={{ display: 'flex', flexDirection: layout === 'modern-sidebar' ? 'row' : 'column', gap: '24px' }}>
-              
-              {/* Photo & Name */}
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: layout === 'modern-sidebar' ? 'column' : 'row',
-                  width: layout === 'modern-sidebar' ? '34%' : '100%',
-                  gap: '24px',
-                  borderRight: layout === 'modern-sidebar' ? `2px solid ${colors.border}40` : 'none',
-                  paddingRight: layout === 'modern-sidebar' ? '18px' : '0',
-                  alignItems: 'center',
-                }}
-              >
-                {visibility.photo !== false && data.photo && (
-                  <div
-                    style={{
-                      width: layout === 'modern-sidebar' ? '100%' : '175px',
-                      flexShrink: 0,
-                      textAlign: 'center',
-                    }}
-                  >
-                    <img
-                      src={data.photo}
-                      alt="Candidate Photo"
-                      style={{
-                        width: '165px',
-                        height: '200px',
-                        objectFit: 'cover',
-                        border: `3px solid ${colors.primary}`,
-                        borderRadius: '8px',
-                        margin: '0 auto',
-                        boxShadow: `0 6px 16px ${colors.primary}30`,
-                      }}
-                    />
-                  </div>
-                )}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', maxWidth: '640px', margin: '0 auto' }}>
+              {visiblePersonal.length > 0 && (
+                <div>
+                  {renderSectionTitle(t.form.basicInfo, true)}
+                  {renderKeyValueRows(visiblePersonal, visiblePersonal.length > 10)}
+                </div>
+              )}
+              {visibleFamily.length > 0 && (
+                <div>
+                  {renderSectionTitle(t.form.family, true)}
+                  {renderKeyValueRows(visibleFamily)}
+                </div>
+              )}
+              {visibleContact.length > 0 && (
+                <div>
+                  {renderSectionTitle(t.form.contact, true)}
+                  {renderKeyValueRows(visibleContact)}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
-                {layout !== 'modern-sidebar' && (
-                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                    <h2
-                      style={{
-                        fontSize: '26px',
-                        fontWeight: '800',
-                        color: colors.primary,
-                        fontFamily: fonts.heading,
-                        marginBottom: '4px',
-                      }}
-                    >
-                      {data.name}
-                    </h2>
-                    {data.occupation && (
-                      <p style={{ fontSize: '14px', color: colors.text, opacity: 0.9, fontWeight: '600' }}>
-                        {data.occupation}
-                      </p>
-                    )}
-                    {data.education && (
-                      <p style={{ fontSize: '13px', color: colors.text, opacity: 0.8 }}>
-                        {data.education}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
+        {/* LAYOUT 4: MINIMAL & CLASSIC */}
+        {(layout === 'classic' || layout === 'minimal') && (
+          <div>
+            {layout === 'classic' && renderSacredInvocation()}
+            {renderHeaderBanner()}
 
-              {/* Sections */}
+            {/* Header Hero: Photo + Name */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: layout === 'minimal' ? 'row-reverse' : 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '24px',
+                marginBottom: '22px',
+                paddingBottom: '16px',
+                borderBottom: `1px solid ${accent}44`,
+              }}
+            >
+              {renderPhoto('md')}
+
               <div style={{ flex: 1 }}>
-                {renderSection(
-                  t.form.basicInfo,
-                  <>
-                    {renderField(t.form.fullName, data.name, 'name')}
-                    {renderField(t.form.dob, data.dateOfBirth, 'dateOfBirth')}
-                    {renderField(t.form.tob, data.timeOfBirth, 'timeOfBirth')}
-                    {renderField(t.form.pob, data.placeOfBirth, 'placeOfBirth')}
-                    {renderField(t.form.height, data.height, 'height')}
-                    {renderField(t.form.religion, data.religious, 'religious')}
-                    {renderField(t.form.caste, data.caste, 'caste')}
-                    {renderField(t.form.subCaste, data.subCaste, 'subCaste')}
-                    {renderField(t.form.gotra, data.gotra, 'gotra')}
-                    {renderField(t.form.rashi, data.rashi, 'rashi')}
-                    {renderField(t.form.nakshatra, data.nakshatra, 'nakshatra')}
-                    {renderField(t.form.manglik, data.manglik, 'manglik')}
-                    {renderField(t.form.complexion, data.complexion, 'complexion')}
-                    {renderField(t.form.bloodGroup, data.bloodGroup, 'bloodGroup')}
-                    {renderField(t.form.education, data.education, 'education')}
-                    {renderField(t.form.occupation, data.occupation, 'occupation')}
-                    {renderField(t.form.salary, data.salary, 'salary')}
-                    {renderField(t.form.languages, data.languages, 'languages')}
-                    {renderField(t.form.hobbies, data.hobbies, 'hobbies')}
-                  </>
+                <h2
+                  style={{
+                    fontSize: layout === 'minimal' ? '28px' : '25px',
+                    fontWeight: 700,
+                    color: colors.primary,
+                    fontFamily: fonts.heading,
+                    margin: '0 0 6px 0',
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {data.name || 'Candidate Name'}
+                </h2>
+                {data.occupation && visibility.occupation !== false && (
+                  <p style={{ fontSize: '14px', color: colors.text, fontWeight: 600, margin: '0 0 3px 0' }}>
+                    {data.occupation}
+                  </p>
                 )}
-
-                {renderSection(
-                  t.form.family,
-                  <>
-                    {renderField(t.form.fatherName, data.fatherName, 'fatherName')}
-                    {renderField(t.form.fatherOcc, data.fatherOccupation, 'fatherOccupation')}
-                    {renderField(t.form.motherName, data.motherName, 'motherName')}
-                    {renderField(t.form.motherOcc, data.motherOccupation, 'motherOccupation')}
-                    {renderField(t.form.brothers, data.brothers, 'brothers')}
-                    {renderField(t.form.sisters, data.sisters, 'sisters')}
-                  </>
-                )}
-
-                {renderSection(
-                  t.form.contact,
-                  <>
-                    {renderField(t.form.contactPerson, data.contactPerson, 'contactPerson')}
-                    {renderField(t.form.contactNo, data.contactNumber, 'contactNumber')}
-                    {renderField(t.form.email, data.email, 'email')}
-                    {renderField(t.form.address, data.address, 'address')}
-                  </>
+                {data.education && visibility.education !== false && (
+                  <p style={{ fontSize: '13px', color: muted, margin: 0 }}>{data.education}</p>
                 )}
               </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {visiblePersonal.length > 0 && (
+                <div>
+                  {renderSectionTitle(t.form.basicInfo)}
+                  {renderKeyValueRows(visiblePersonal, layout === 'minimal' && visiblePersonal.length > 8)}
+                </div>
+              )}
+              {visibleFamily.length > 0 && (
+                <div>
+                  {renderSectionTitle(t.form.family)}
+                  {renderKeyValueRows(visibleFamily)}
+                </div>
+              )}
+              {visibleContact.length > 0 && (
+                <div>
+                  {renderSectionTitle(t.form.contact)}
+                  {renderKeyValueRows(visibleContact)}
+                </div>
+              )}
             </div>
           </div>
         )}

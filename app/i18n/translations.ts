@@ -96,7 +96,14 @@ const enDict = {
 
 export type TranslationType = typeof enDict;
 
-const rawTranslations: Record<string, any> = {
+type PartialTranslation = {
+  navbar?: Partial<TranslationType['navbar']>;
+  hero?: Partial<TranslationType['hero']>;
+  form?: Partial<TranslationType['form']>;
+  template?: Partial<TranslationType['template']>;
+};
+
+const rawTranslations: Record<string, PartialTranslation> = {
   en: enDict,
   hi: {
     navbar: {

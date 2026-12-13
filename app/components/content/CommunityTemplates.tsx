@@ -18,7 +18,7 @@ export default function CommunityTemplates() {
           Marriage Biodata Templates for All Communities
         </h2>
         <p className="text-lg text-gray-700 mb-8">
-          We provide marriage biodata templates for different communities and languages. Each template is easy to read and includes all important details. You can download your biodata as PDF, Word, or image and share it easily.
+          We provide marriage biodata templates for different communities and languages. Each template is easy to read and includes all important details. You can download your biodata as a print-ready PDF, PNG, or JPG and share it easily.
         </p>
         
         <div className="space-y-6">
@@ -26,7 +26,7 @@ export default function CommunityTemplates() {
             <div key={index} className="border-b border-gray-100 pb-4 last:border-0">
               <h3 className="text-xl font-semibold text-[#C05621] mb-2">{item}</h3>
               <p className="text-gray-600 mb-2">
-                This {item.split(' ')[0]} biodata template is made for {item.split(' ')[0]} families. It includes family details, education, job, and preferences. You can download your {item.split(' ')[0]} marriage biodata as PDF or Word.
+                This {item.split(' ')[0]} biodata template is made for {item.split(' ')[0]} families. It includes family details, education, job, and preferences. You can download your {item.split(' ')[0]} marriage biodata in PDF, PNG, or JPG.
               </p>
               <Link href="/create" className="text-blue-600 hover:underline font-medium">
                 Create {item.replace('Template', '').replace('Format', '')} Online →

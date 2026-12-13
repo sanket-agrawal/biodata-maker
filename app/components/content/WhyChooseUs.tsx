@@ -2,17 +2,16 @@ import { CheckCircle2 } from 'lucide-react';
 
 export default function WhyChooseUs() {
   const features = [
-    "Easy to Use: Fill in your details and your biodata is ready",
-    "Biodata Templates: More than 25 templates for different communities",
-    "Biodata Format Options: Choose the format that suits you",
-    "PDF Download: Download your marriage biodata as PDF",
-    "Word Download: Get your biodata in Word format for editing",
-    "Helpful Suggestions: Get simple tips while filling details",
-    "Marriage Resume Option: Create a simple marriage resume",
-    "Photo Upload: Add your photo to the biodata",
-    "Multiple Languages: Available in Marathi, Hindi, Gujarati, and English",
-    "Instant Download: Download your biodata immediately",
-    "Private & Safe: Your details are not shared with anyone"
+    "Easy to Use: Fill in your details and your biodata is ready in minutes",
+    "16+ Designer Templates: Handcrafted traditional, royal & modern layouts",
+    "Custom Photo Cropper: Upload, crop & choose rounded, arch, circle, or oval frames",
+    "Print-Ready PDF Download: Crisp A4 PDF + native Vector Print support",
+    "HD Image Export: Download crisp PNG & JPG ready for WhatsApp sharing",
+    "Custom Fields: Add extra family, horoscope, or expectation fields anytime",
+    "Live Template Switching: Preview your details across every design instantly",
+    "Multiple Languages: Available in English, Hindi, Marathi, Gujarati, Kannada & Telugu",
+    "Instant Download: Download immediately after creation with zero sign-up",
+    "Private & Safe: Your biodata stays in your browser and is never sold"
   ];
 
   return (

@@ -7,6 +7,7 @@ export type TemplateColorTheme = {
   border: string;
   headerBg?: string;
   headerText?: string;
+  muted?: string;
 };
 
 export type TemplateFont = {
@@ -14,7 +15,58 @@ export type TemplateFont = {
   body: string;
 };
 
-export type TemplateLayout = 'classic' | 'modern-sidebar' | 'centered' | 'minimal' | 'royal-grid' | 'circle-avatar-center';
+export type TemplateLayout =
+  | 'classic'
+  | 'modern-sidebar'
+  | 'centered'
+  | 'minimal'
+  | 'royal-grid'
+  | 'circle-avatar-center';
+
+export type TemplateBorderStyle =
+  | 'none'
+  | 'simple'
+  | 'double'
+  | 'decorated'
+  | 'ornate-gold'
+  | 'royal-vintage'
+  | 'mandala'
+  | 'gold-filigree-corners'
+  | 'floral-corners'
+  | 'editorial-frame';
+
+export type TemplateHeaderStyle =
+  | 'simple'
+  | 'boxed'
+  | 'underlined'
+  | 'centered-box'
+  | 'royal-banner'
+  | 'sacred-header'
+  | 'center-title-maroon';
+
+export type TemplateSectionStyle =
+  | 'simple'
+  | 'boxed'
+  | 'underlined'
+  | 'background'
+  | 'ribbon'
+  | 'gold-accent'
+  | 'cursive-center'
+  | 'ornamental-divider';
+
+export type TemplateSymbol =
+  | 'ganesha'
+  | 'om'
+  | 'swastik'
+  | 'radha-krishna'
+  | 'lotus'
+  | 'islamic-crescent'
+  | 'khanda'
+  | 'none';
+
+export type PhotoShape = 'rounded' | 'circle' | 'arch' | 'oval';
+
+export type PaperPattern = 'none' | 'parchment' | 'damask' | 'dots' | 'grid' | 'mandala-wash';
 
 export type TemplateConfig = {
   id: number;
@@ -22,10 +74,12 @@ export type TemplateConfig = {
   layout: TemplateLayout;
   colors: TemplateColorTheme;
   fonts: TemplateFont;
-  borderStyle: 'none' | 'simple' | 'double' | 'decorated' | 'ornate-gold' | 'royal-vintage' | 'mandala' | 'gold-filigree-corners';
-  headerStyle: 'simple' | 'boxed' | 'underlined' | 'centered-box' | 'royal-banner' | 'sacred-header' | 'center-title-maroon';
-  sectionStyle: 'simple' | 'boxed' | 'underlined' | 'background' | 'ribbon' | 'gold-accent' | 'cursive-center';
-  symbol?: 'ganesha' | 'om' | 'swastik' | 'radha-krishna' | 'lotus' | 'none';
+  borderStyle: TemplateBorderStyle;
+  headerStyle: TemplateHeaderStyle;
+  sectionStyle: TemplateSectionStyle;
+  symbol?: TemplateSymbol;
+  photoShape?: PhotoShape;
+  paperPattern?: PaperPattern;
   showPhoto: boolean;
   watermark?: string;
 };

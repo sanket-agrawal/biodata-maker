@@ -3,26 +3,16 @@
 import Link from 'next/link';
 import { CheckCircle2, Star } from 'lucide-react';
 import { templates } from '@/app/data/templates';
+import { sampleCandidates } from '@/app/data/sampleCandidates';
 import GenericTemplate from './templates/GenericTemplate';
-import { defaultBiodataForm } from '@/app/types/biodata';
 import { LanguagePageData } from '@/app/data/languagePages';
 
-const dummyData = {
-  ...defaultBiodataForm,
-  name: "Aditi Sharma",
-  dateOfBirth: "15/08/1998",
-  occupation: "Software Engineer",
-  education: "B.Tech (CS)",
-  placeOfBirth: "Mumbai, MH",
-  fatherName: "Rajesh Sharma",
-  motherName: "Priya Sharma",
-  height: "5'6\"",
-};
+const dummyData = sampleCandidates[3];
 
 const testimonials = [
   {
     initials: "RS", name: "Rahul Sharma", location: "Noida", rating: 5,
-    text: "इस वेबसाइट ने काम बहुत आसान कर दिया! मैंने सिर्फ 5 मिनट में अपना बायोडाटा तैयार किया और Image, PDF and Word फॉर्मेट में मिल गया। बहुत बढ़िया!",
+    text: "इस वेबसाइट ने काम बहुत आसान कर दिया! मैंने सिर्फ 5 मिनट में अपना बायोडाटा तैयार किया और Image और PDF फॉर्मेट में मिल गया। बहुत बढ़िया!",
     bgColor: "bg-yellow-100", textColor: "text-yellow-700",
   },
   {
@@ -32,12 +22,12 @@ const testimonials = [
   },
   {
     initials: "SD", name: "Sunita Deshmukh", location: "Nagpur", rating: 5,
-    text: "Very easy to use biodata maker. I got my marriage biodata ready in PDF and Word formats without any trouble.",
+    text: "Very easy to use biodata maker. I got my marriage biodata ready in PDF and PNG formats without any trouble.",
     bgColor: "bg-yellow-100", textColor: "text-yellow-700",
   },
   {
     initials: "VS", name: "Vikram Sharma", location: "Patna", rating: 5,
-    text: "I created a marriage biodata for my daughter using this biodata maker. The Word format made it easy to make changes. Simple and helpful.",
+    text: "I created a marriage biodata for my daughter using this biodata maker. I could edit any field anytime and re-download PDF immediately. Simple and helpful.",
     bgColor: "bg-orange-100", textColor: "text-orange-700",
   },
 ];

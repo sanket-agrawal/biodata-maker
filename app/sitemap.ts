@@ -9,11 +9,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, lastModified: new Date() },
     { url: `${baseUrl}/templates`, lastModified: new Date() },
     { url: `${baseUrl}/blog`, lastModified: new Date() },
+    { url: `${baseUrl}/about-us`, lastModified: new Date() },
+    { url: `${baseUrl}/contact-us`, lastModified: new Date() },
     { url: `${baseUrl}/hindu-biodata`, lastModified: new Date() },
     { url: `${baseUrl}/marathi-biodata`, lastModified: new Date() },
     { url: `${baseUrl}/gujarati-biodata`, lastModified: new Date() },
     { url: `${baseUrl}/muslim-biodata`, lastModified: new Date() },
     { url: `${baseUrl}/bengali-biodata`, lastModified: new Date() },
+    { url: `${baseUrl}/tamil-biodata`, lastModified: new Date() },
+    { url: `${baseUrl}/telugu-biodata`, lastModified: new Date() },
+    { url: `${baseUrl}/buddhist-biodata`, lastModified: new Date() },
     { url: `${baseUrl}/english-biodata`, lastModified: new Date() },
     { url: `${baseUrl}/privacy-policy`, lastModified: new Date() },
     { url: `${baseUrl}/terms`, lastModified: new Date() },
@@ -25,10 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const templateRoutes: MetadataRoute.Sitemap = templates.map((template) => ({
-    url: `${baseUrl}/create/${template.id}`,
-    lastModified: new Date(),
-  }));
+  const templateRoutes: MetadataRoute.Sitemap = templates.flatMap((template) => [
+    { url: `${baseUrl}/create/${template.id}`, lastModified: new Date() },
+    { url: `${baseUrl}/templates/${template.id}/preview`, lastModified: new Date() },
+  ]);
 
   return [...staticRoutes, ...blogRoutes, ...templateRoutes];
 }

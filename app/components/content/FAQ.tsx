@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     question: "Is this biodata maker really free?",
-    answer: "Yes! We offer 3 completely free templates with full features including photo upload, PDF/image download, and WhatsApp sharing. Premium templates (12 designs) are available starting at just \u20B949 for those who want more ornate, traditional designs with gold borders and religious motifs."
+    answer: "Yes! We offer 3 completely free templates with full features including photo upload, PDF/image download, and WhatsApp sharing. Premium templates (13 designer designs) are available starting at just \u20B949 for those who want ornate royal filigree, editorial, or floral designs."
   },
   {
     question: "What formats can I download my marriage biodata in?",
@@ -23,11 +23,11 @@ const faqs = [
   },
   {
     question: "Is my personal data safe and private?",
-    answer: "Absolutely. Your biodata details are processed entirely in your browser and are never stored on our servers. We do not share, sell, or store any personal information. The only data we log (with your consent) is download analytics to improve our service."
+    answer: "Absolutely. Your biodata details stay locally in your browser (with optional browser auto-save) and are never published or sold. We only record non-personal template analytics and Razorpay payment receipts for verification and support."
   },
   {
     question: "Can I create a biodata in Marathi, Hindi, or other languages?",
-    answer: "Yes! Our biodata maker supports multiple languages including English, Hindi, Marathi, Gujarati, Bengali, Tamil, and Telugu. You can switch languages anytime and all form labels, headers, and section titles will automatically translate."
+    answer: "Yes! Our biodata maker supports multiple languages including English, Hindi, Marathi, Gujarati, Kannada, and Telugu in the editor, plus dedicated regional guides. You can switch languages anytime from the header or editor toolbar and labels automatically translate."
   },
   {
     question: "What details should I include in my marriage biodata?",

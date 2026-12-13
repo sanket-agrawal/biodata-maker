@@ -1,80 +1,12 @@
-﻿"use client";
+"use client";
 
 import { templates } from "@/app/data/templates";
+import { sampleCandidates } from "@/app/data/sampleCandidates";
 import GenericTemplate from "../templates/GenericTemplate";
-import { defaultBiodataForm } from "@/app/types/biodata";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Crown, TrendingUp } from "lucide-react";
+import { ArrowRight, Crown, TrendingUp } from "lucide-react";
 
 export default function TemplateSection() {
-  // Sample realistic candidate profiles for template preview showcase
-  const candidates = [
-    {
-      ...defaultBiodataForm,
-      biodataTitle: 'BIODATA',
-      godName: '|| Shree Ganeshay Namah ||',
-      name: "Saurabh Kumar Singh",
-      dateOfBirth: "04/05/1997",
-      placeOfBirth: "Delhi, India",
-      height: "5 feet 9 inches",
-      caste: "Brahmin",
-      gotra: "Mittal",
-      education: "MD from Amity University",
-      occupation: "Marketing Manager - Zomato",
-      languages: "Hindi, English",
-      hobbies: "Photography, Politics, Fitness",
-      fatherName: "Dr. SD Kumar Singh",
-      fatherOccupation: "Retired Maths Professor",
-      motherName: "Smt. Madhu Singh",
-      motherOccupation: "Homemaker",
-      contactPerson: "Sh. Deepak Kumar Singh",
-      contactNumber: "+91 9876543210",
-      email: "deepak.kumar@example.com",
-      photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      ...defaultBiodataForm,
-      biodataTitle: 'BIODATA',
-      godName: '|| Shree Ganeshay Namah ||',
-      name: "Mahima Jain Aggarwal",
-      dateOfBirth: "05 November 1995",
-      placeOfBirth: "New Delhi",
-      height: "5 feet 5 inches",
-      religious: "Hindu",
-      rashi: "Tula (Libra)",
-      nakshatra: "Swati",
-      complexion: "Fair",
-      education: "Delhi University, 2018 (B.COM Hons)",
-      occupation: "Senior Consultant, KPMG",
-      fatherName: "Sh. Deepak Gupta",
-      fatherOccupation: "Business (Steel Trading)",
-      motherName: "Smt. Madhu Gupta",
-      motherOccupation: "Homemaker",
-      brothers: "1 Brother (Unmarried)",
-      contactPerson: "Sh. Deepak Gupta",
-      contactNumber: "+91 9811223344",
-      photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      ...defaultBiodataForm,
-      biodataTitle: 'BIODATA',
-      godName: '|| Shree Ganeshay Namah ||',
-      name: "Aditi Sharma",
-      dateOfBirth: "15/08/1998",
-      placeOfBirth: "Mumbai, MH",
-      height: "5' 6\"",
-      religious: "Hindu",
-      caste: "Brahmin",
-      education: "B.Tech (Computer Science)",
-      occupation: "Software Engineer",
-      fatherName: "Rajesh Sharma",
-      motherName: "Priya Sharma",
-      contactPerson: "Rajesh Sharma",
-      contactNumber: "+91 9988776655",
-      photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
-    },
-  ];
-
   return (
     <section id="templates" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 bg-gradient-to-b from-orange-50/50 via-amber-50/20 to-white">
       
@@ -87,14 +19,14 @@ export default function TemplateSection() {
           Beautifully Handcrafted Marriage Biodata Templates
         </h2>
         <p className="text-gray-600 text-base">
-          Choose your favorite design, add your details, and download instant high-resolution PDF or image.
+          Choose your favorite design, add your details, and download instant print-ready PDF or HD image.
         </p>
       </div>
 
       {/* Grid of Realistic Full Biodata Previews */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
         {templates.slice(0, 6).map((template, index) => {
-          const candidateData = candidates[index % candidates.length];
+          const candidateData = sampleCandidates[index % sampleCandidates.length];
           const discount = template.originalPrice && template.price 
             ? Math.round(((template.originalPrice - template.price) / template.originalPrice) * 100)
             : 0;
@@ -175,7 +107,7 @@ export default function TemplateSection() {
           href="/templates"
           className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold rounded-xl shadow-lg shadow-orange-200 transition transform hover:scale-105"
         >
-          <span>View All 15+ Templates</span>
+          <span>View All {templates.length} Templates</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
         <p className="mt-3 text-xs text-gray-500 flex items-center justify-center gap-1.5">

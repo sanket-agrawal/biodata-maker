@@ -1,7 +1,7 @@
 import { blogPosts } from '@/app/data/blogs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Calendar, Clock, User, Share2, Sparkles } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
 import { Metadata } from 'next';
 
 type PageProps = {
